@@ -1,0 +1,2 @@
+-- MohanaFresh sample seed data.
+-- No public products or credentials are created by this placeholder seed.
