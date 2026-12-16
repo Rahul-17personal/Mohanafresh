@@ -1,41 +1,53 @@
 # MohanaFresh
 
-MohanaFresh is being developed as a modular PHP/MySQL e-commerce platform with a public storefront and a secure administration area.
+MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and an administration area.
 
-## Project packages
+## Phase packages
 
-- [Phase 1 foundation](artifacts/MohanaFresh-Phase1.tar.xz)
-- [Phase 2 admin dashboard and product management](artifacts/MohanaFresh-Phase2.tar.xz)
+- Phase 1 — foundation: artifacts/MohanaFresh-Phase1.tar.xz
+- Phase 2 — admin and catalogue: artifacts/MohanaFresh-Phase2.tar.xz
+- Phase 3 — storefront and CMS upgrade: four base64 parts under artifacts/, assembled using scripts/assemble_phase3_overlay.sh.
 
-The archives are full source snapshots. Download and extract the required phase archive to a working directory.
+Phase 1 and Phase 2 are complete source snapshots. Phase 3 is an overlay to apply on top of the Phase 2 source, preserving the existing database and product data.
 
-## Phase 2 delivered
+## Assemble and apply Phase 3
 
-- Admin authentication, secure sessions, CSRF protection, login throttling and role-based permissions.
-- Dashboard metrics and recent activity.
-- Product create/edit, visibility controls, category filters and pagination.
-- Product variants, SKU, price checks and opening inventory.
-- Product image galleries, uploads, replacement, primary-image selection and removal.
-- Category management with safe deletion rules.
-- Inventory adjustment ledger, low-stock reporting and stock history.
+From a clone of this repository, run:
 
-## Technology
+    bash scripts/assemble_phase3_overlay.sh
 
-- PHP 8.2+ and PDO
-- MySQL 8.0.16+ or MariaDB 10.6+
-- HTML, CSS and JavaScript
-- Intended for standard PHP shared hosting
+This creates artifacts/MohanaFresh-Phase3-overlay.tar.xz and verifies the archive. Extract Phase 2 first, then extract the overlay into the Phase 2 project directory:
 
-## Installation
+    mkdir -p /path/to/mohanafresh
+    tar -xJf artifacts/MohanaFresh-Phase2.tar.xz -C /path/to/mohanafresh
+    tar -xJf artifacts/MohanaFresh-Phase3-overlay.tar.xz -C /path/to/mohanafresh/mohanafresh-phase2
 
-Follow the README inside the extracted Phase 2 archive. It includes database import, environment setup, first Super Admin creation and hosting guidance.
+The Phase 2 archive contains the project in its own top-level directory. Confirm the extracted directory name before applying the overlay. Back up application files and the database first. Preserve the live .env, product uploads and private runtime data; do not replace these with sample content.
 
-Keep the web document root pointed at `public_html/`. Keep `.env`, `app/`, `bin/`, `database/`, `docs/` and `storage/` outside the public web root where hosting permits.
+See docs/phase3-public-site.md for upgrade and deployment notes.
 
-## Current status
+## Phase 3 features
 
-Phase 2 provides the admin management foundation. The public storefront/CMS/SEO, customer accounts, shopping cart, checkout, Razorpay, orders, shipping, coupons, sales reports and final production hardening remain later phases.
+- Responsive homepage with database-driven hero, category collections and featured products.
+- Product catalogue with search, category, availability and price filters, sorting and pagination.
+- Product detail pages with image galleries, variants, specifications and SEO structured data.
+- CMS pages for About Us, FAQ and policy content.
+- Contact enquiries with an admin inbox and status tracking.
+- Newsletter-interest list and CSV export.
+- Admin tools for pages, FAQs, public website settings, enquiries and newsletter-interest records.
+- Canonical URLs, meta and social metadata, sitemap and robots.txt.
 
-**Do not accept real customer orders yet.** Payment, order, inventory reservation and customer-facing purchase workflows are not yet complete and tested.
+## Current scope and launch limitations
 
-New products are hidden by default. Replace generic placeholder artwork and sample catalogue content with approved MohanaFresh assets and verified legal, product and food-compliance details before publishing.
+Phase 3 does not implement customer registration, cart, checkout, Razorpay, orders, shipping, refunds, coupons or sales reporting. Those remain future phases. Do not accept online purchases until those flows and payment verification are implemented and tested.
+
+Newsletter addresses are stored as unconfirmed interest. Contact enquiry delivery depends on the hosting provider's PHP mail configuration; verify delivery on the target host. Generic placeholder artwork and draft content must be replaced/reviewed before launch. Do not publish unverified licence, tax, food, ingredient, health or product claims.
+
+## Technology and hosting
+
+- PHP 8.2+ with PDO, pdo_mysql, fileinfo, mbstring and OpenSSL.
+- MySQL 8.0.16+ or MariaDB 10.6+.
+- HTML5, CSS and JavaScript.
+- Intended for standard PHP hosting with HTTPS.
+
+Set the document root to public_html/. Keep .env, app/, bin/, database/, docs/ and storage/ outside the public document root where hosting permits.

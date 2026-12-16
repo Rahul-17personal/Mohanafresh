@@ -1,15 +1,15 @@
 # MohanaFresh Architecture
 
-MohanaFresh is a modular PHP and MySQL e-commerce application designed for standard PHP shared hosting.
+MohanaFresh is a modular PHP and MySQL application designed for standard PHP shared hosting.
 
 ## Layers
 
-- `public_html/`: web document root, public routes, admin routes, static assets and protected uploads.
-- `app/`: bootstrap, configuration, helpers, authentication, service classes and reusable views.
-- `database/`: canonical MySQL schema and seed data.
-- `bin/`: trusted command-line administration tasks.
-- `storage/`: private logs and runtime files.
-- `docs/`: architecture and operating guides.
+- public_html/: web document root, public routes, admin routes, static assets and protected uploads.
+- app/: bootstrap, configuration, helpers, authentication, services, storefront models and reusable views.
+- database/: canonical MySQL schema and seed data.
+- bin/: trusted command-line administration tasks.
+- storage/: private logs and runtime files.
+- docs/: architecture and operating guides.
 
 ## Application principles
 
@@ -20,13 +20,15 @@ MohanaFresh is a modular PHP and MySQL e-commerce application designed for stand
 - Product variant pricing and quantity stored at variant level.
 - Inventory adjustments written to a stock movement ledger.
 - Product and category images stored as files, with relative paths held in MySQL.
-- Products hidden by default; sample content is not approved production content.
+- Sample products are hidden by default until reviewed and approved.
+- CMS pages and website settings are database-driven.
+- Live secrets, uploads and runtime data must be preserved during code upgrades.
 
-## Phased capabilities
+## Development phases
 
 1. Architecture and database foundation.
 2. Admin dashboard and catalogue/inventory management.
-3. Public storefront, content management and SEO.
+3. Public storefront, content management, enquiries and SEO.
 4. Customer accounts, addresses and cart.
 5. Checkout, Razorpay/COD and payment verification.
 6. Orders, shipping, tracking, cancellations, returns and refunds.
