@@ -103,3 +103,20 @@ Set the document root to `public_html/`. Keep `.env`, `app/`, `bin/`, `database/
 ## Launch limitations
 
 Generic placeholder artwork and draft content must be replaced/reviewed before launch. Newsletter addresses are stored as unconfirmed interest. Contact enquiry delivery depends on the hosting provider's PHP mail configuration. Do not publish unverified licence, tax, food, ingredient, health or product claims. Complete staging database and browser-based testing before production use.
+
+## Phase 8 — security, performance, verification and release readiness
+
+Phase 8 is being delivered on the `phase8/security-hardening` branch. It adds repository CI validation, an assembled-application deployment preflight and security/release runbooks:
+
+- `docs/phase8-hardening-deployment.md`
+- `docs/phase8-release-checklist.md`
+- `scripts/phase8_preflight.sh`
+- `.github/workflows/phase8-ci.yml`
+
+Run the preflight against the fully assembled application (not the repository root):
+
+```bash
+bash scripts/phase8_preflight.sh /path/to/assembled-mohanafresh-project
+```
+
+The preflight checks PHP 8.2+, required extensions, expected project directories, private path placement, root `.env` permissions and PHP syntax. The GitHub Actions workflow validates shell syntax and archive/overlay integrity. These automated checks do not replace staging database, security, payment, inventory-concurrency, browser journey or backup-restore tests. See the Phase 8 documents for mandatory release gates. Phase 8 does not activate live checkout or production fulfilment by itself.
