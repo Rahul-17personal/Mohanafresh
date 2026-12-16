@@ -4,12 +4,12 @@ MohanaFresh is a modular PHP and MySQL application designed for standard PHP sha
 
 ## Layers
 
-- public_html/: web document root, public routes, admin routes, static assets and protected uploads.
-- app/: bootstrap, configuration, helpers, authentication, services, storefront models and reusable views.
-- database/: canonical MySQL schema and seed data.
-- bin/: trusted command-line administration tasks.
-- storage/: private logs and runtime files.
-- docs/: architecture and operating guides.
+- `public_html/`: web document root, public routes, admin routes, static assets and protected uploads.
+- `app/`: bootstrap, configuration, helpers, authentication, services, cart and storefront models, reusable views.
+- `database/`: canonical MySQL schema, seed data and incremental migrations.
+- `bin/`: trusted command-line administration tasks.
+- `storage/`: private logs and runtime files.
+- `docs/`: architecture and operating guides.
 
 ## Application principles
 
@@ -19,6 +19,10 @@ MohanaFresh is a modular PHP and MySQL application designed for standard PHP sha
 - Separate product visibility and product availability.
 - Product variant pricing and quantity stored at variant level.
 - Inventory adjustments written to a stock movement ledger.
+- Customer passwords stored with PHP's password hashing API.
+- Customer sessions stored by token hash with server-side expiry.
+- Guest cart credentials are random, HttpOnly cookie values stored as hashes in MySQL.
+- Cart prices and stock are re-read from the database; client-submitted amounts are never trusted.
 - Product and category images stored as files, with relative paths held in MySQL.
 - Sample products are hidden by default until reviewed and approved.
 - CMS pages and website settings are database-driven.
