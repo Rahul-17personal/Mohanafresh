@@ -8,6 +8,7 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 - **Phase 2 — admin and catalogue:** `artifacts/MohanaFresh-Phase2.tar.xz`
 - **Phase 3 — public storefront and CMS:** four base64 parts under `artifacts/`, assembled using `scripts/assemble_phase3_overlay.sh`.
 - **Phase 4 — customer accounts and cart:** three base64 parts under `artifacts/`, assembled using `scripts/assemble_phase4_overlay.sh`.
+- **Phase 5 — checkout and payment foundation:** `artifacts/MohanaFresh-Phase5-overlay.tar.xz`.
 
 Phase 1 and Phase 2 are complete source snapshots. Phase 3 is an overlay to apply on top of Phase 2. Phase 4 is an overlay to apply on top of Phase 3. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
@@ -30,6 +31,18 @@ bash scripts/assemble_phase4_overlay.sh
 ```
 
 This creates `artifacts/MohanaFresh-Phase4-overlay.tar.xz` and verifies the archive. Extract the Phase 4 overlay into the existing Phase 3 project directory. It adds customer registration/sign-in, profile and address management, and a guest/customer cart. See `docs/phase4-customer-accounts-cart.md` for migration and deployment steps.
+
+## Apply Phase 5
+
+Extract the Phase 5 overlay into the existing Phase 4 project directory:
+
+```bash
+tar -xJf artifacts/MohanaFresh-Phase5-overlay.tar.xz -C /path/to/phase4-project
+```
+
+Import `database/migrations/phase5_checkout.sql`, configure Razorpay test keys in the private `.env`, and follow `docs/phase5-checkout.md` for the Phase 4 cart/address adapter and staging checklist. The package provides checkout-order persistence, COD state, Razorpay order creation, server-side payment verification and webhook signature/idempotency services. The existing UI/session/cart/inventory integrations are not guessed or enabled automatically.
+
+**Important:** stock reservation is not included in this overlay. Do not enable live checkout until the transactional inventory reservation/stock-ledger hook and browser routes are integrated and verified on staging.
 
 ## Phase 4 scope
 

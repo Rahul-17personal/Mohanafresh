@@ -34,8 +34,8 @@ MohanaFresh is a modular PHP and MySQL application designed for standard PHP sha
 2. Admin dashboard and catalogue/inventory management.
 3. Public storefront, content management, enquiries and SEO.
 4. Customer accounts, addresses and cart.
-5. Checkout, Razorpay/COD and payment verification.
-6. Orders, shipping, tracking, cancellations, returns and refunds.
+5. Checkout order snapshots, Razorpay/COD and payment verification foundation.
+6. Order fulfilment, inventory reservation policy, shipping, tracking, cancellations, returns and refunds.
 7. Coupons, reports and analytics.
 8. Security/performance hardening, end-to-end tests, deployment and recovery.
 
