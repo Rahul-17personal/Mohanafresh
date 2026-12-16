@@ -30,12 +30,14 @@ jobs:
       - name: Validate base archives
         run: |
           set -euo pipefail
-          xz -t artifacts/MohanaFresh-Phase1.tar.xz
-          xz -t artifacts/MohanaFresh-Phase2.tar.xz
-          tar -tJf artifacts/MohanaFresh-Phase1.tar.xz >/dev/null
-          tar -tJf artifacts/MohanaFresh-Phase2.tar.xz >/dev/null
-          tar -tJf artifacts/MohanaFresh-Phase5-overlay.tar.xz >/dev/null
-          tar -tJf artifacts/MohanaFresh-Phase6-overlay.tar.xz >/dev/null
+          for archive in \
+            artifacts/MohanaFresh-Phase1.tar.xz \
+            artifacts/MohanaFresh-Phase2.tar.xz \
+            artifacts/MohanaFresh-Phase5-overlay.tar.xz \
+            artifacts/MohanaFresh-Phase6-overlay.tar.xz; do
+            xz -t "$archive"
+            tar -tJf "$archive" >/dev/null
+          done
 
       - name: Assemble and validate incremental overlays
         run: |
@@ -43,6 +45,42 @@ jobs:
           bash scripts/assemble_phase3_overlay.sh
           bash scripts/assemble_phase4_overlay.sh
           bash scripts/assemble_phase7_overlay.sh
-          tar -tJf artifacts/MohanaFresh-Phase3-overlay.tar.xz >/dev/null
-          tar -tJf artifacts/MohanaFresh-Phase4-overlay.tar.xz >/dev/null
-          tar -tJf artifacts/MohanaFresh-Phase7-overlay.tar.xz >/dev/null
+          for archive in \
+            artifacts/MohanaFresh-Phase3-overlay.tar.xz \
+            artifacts/MohanaFresh-Phase4-overlay.tar.xz \
+            artifacts/MohanaFresh-Phase7-overlay.tar.xz; do
+            xz -t "$archive"
+            tar -tJf "$archive" >/dev/null
+          done
+
+      - name: Assemble complete application for security audit
+        run: |
+          set -euo pipefail
+          mkdir -p build/mohanafresh
+          extract_checked() {
+            local archive="$1"
+            while IFS= read -r entry; do
+              case "$entry" in
+                /*|..|../*|*/../*|*/..) echo "Unsafe archive path: $entry" >&2; exit 1 ;;
+              esac
+            done < <(tar -tf "$archive")
+            tar -xf "$archive" -C build/mohanafresh
+          }
+          # Phase 2 is the application snapshot; apply overlays in documented order.
+          extract_checked artifacts/MohanaFresh-Phase2.tar.xz
+          extract_checked artifacts/MohanaFresh-Phase3-overlay.tar.xz
+          extract_checked artifacts/MohanaFresh-Phase4-overlay.tar.xz
+          extract_checked artifacts/MohanaFresh-Phase5-overlay.tar.xz
+          extract_checked artifacts/MohanaFresh-Phase6-overlay.tar.xz
+          extract_checked artifacts/MohanaFresh-Phase7-overlay.tar.xz
+          test -n "$(find build/mohanafresh -type f -print -quit)"
+          printf 'Assembled application files: '
+          find build/mohanafresh -type f | wc -l
+
+      - name: Upload assembled application for Phase 8.1 audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: mohanafresh-phase8-audit-source
+          path: build/mohanafresh/
+          if-no-files-found: error
+          retention-days: 3
