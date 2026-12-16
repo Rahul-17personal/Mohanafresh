@@ -60,9 +60,10 @@ Apply `database/migrations/phase6_fulfilment.sql` after Phase 5. The package add
 
 ## Apply Phase 7
 
-Extract the Phase 7 overlay over the Phase 6 project:
+From the repository root, assemble and verify the Phase 7 archive, then extract it over the Phase 6 project:
 
 ```bash
+bash scripts/assemble_phase7_overlay.sh
 tar -xJf artifacts/MohanaFresh-Phase7-overlay.tar.xz -C /path/to/phase6-project
 ```
 

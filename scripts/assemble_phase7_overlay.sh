@@ -25,4 +25,4 @@ cat \
 tar -tJf "$TMP" >/dev/null
 mv "$TMP" "$ARCHIVE"
 trap - EXIT
-printf 'Verified Phase 7 overlay: %s\\n' "$ARCHIVE"
+printf 'Verified Phase 7 overlay: %s\n' "$ARCHIVE"
