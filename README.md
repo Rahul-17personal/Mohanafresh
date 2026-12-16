@@ -10,7 +10,7 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 - **Phase 4 — customer accounts and cart:** three base64 parts under `artifacts/`, assembled using `scripts/assemble_phase4_overlay.sh`.
 - **Phase 5 — checkout and payment foundation:** `artifacts/MohanaFresh-Phase5-overlay.tar.xz`.
 - **Phase 6 — fulfilment, tracking, returns and refunds foundation:** `artifacts/MohanaFresh-Phase6-overlay.tar.xz`.
-- **Phase 7 — coupons and analytics:** `artifacts/MohanaFresh-Phase7-overlay.tar.xz`.
+- **Phase 7 — coupons and analytics:** eleven base64 parts under `artifacts/`, assembled using `scripts/assemble_phase7_overlay.sh`.
 
 Phase 1 and Phase 2 are complete source snapshots. Phases 3–7 are incremental overlays and must be applied in order. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
