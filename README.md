@@ -9,6 +9,7 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 - **Phase 3 — public storefront and CMS:** four base64 parts under `artifacts/`, assembled using `scripts/assemble_phase3_overlay.sh`.
 - **Phase 4 — customer accounts and cart:** three base64 parts under `artifacts/`, assembled using `scripts/assemble_phase4_overlay.sh`.
 - **Phase 5 — checkout and payment foundation:** `artifacts/MohanaFresh-Phase5-overlay.tar.xz`.
+- **Phase 6 — fulfilment, tracking, returns and refunds foundation:** `artifacts/MohanaFresh-Phase6-overlay.tar.xz`.
 
 Phase 1 and Phase 2 are complete source snapshots. Phase 3 is an overlay to apply on top of Phase 2. Phase 4 is an overlay to apply on top of Phase 3. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
@@ -43,6 +44,18 @@ tar -xJf artifacts/MohanaFresh-Phase5-overlay.tar.xz -C /path/to/phase4-project
 Import `database/migrations/phase5_checkout.sql`, configure Razorpay test keys in the private `.env`, and follow `docs/phase5-checkout.md` for the Phase 4 cart/address adapter and staging checklist. The package provides checkout-order persistence, COD state, Razorpay order creation, server-side payment verification and webhook signature/idempotency services. The existing UI/session/cart/inventory integrations are not guessed or enabled automatically.
 
 **Important:** stock reservation is not included in this overlay. Do not enable live checkout until the transactional inventory reservation/stock-ledger hook and browser routes are integrated and verified on staging.
+
+## Apply Phase 6
+
+Extract the Phase 6 overlay over the existing Phase 5 project:
+
+```bash
+tar -xJf artifacts/MohanaFresh-Phase6-overlay.tar.xz -C /path/to/phase5-project
+```
+
+Apply `database/migrations/phase6_fulfilment.sql` after Phase 5. The package adds order stock reservations, dispatch/shipment records, tracking events, pre-shipment cancellations, configurable returns, inspection-based restocking, Razorpay refund state and COD collection/refund audit services. Read `docs/phase6-fulfilment.md` before applying.
+
+**Important:** implement `InventoryStockAdapter` against the actual Phase 2 inventory table and movement ledger, and connect the existing sessions, admin permissions, customer/admin routes and carrier callbacks before activating fulfilment. The overlay does not invent the compressed source's SQL schema or ship a live courier connection. Do not enable production dispatch/refunds until MySQL concurrency, webhook and end-to-end staging tests pass.
 
 ## Phase 4 scope
 
