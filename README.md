@@ -10,8 +10,9 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 - **Phase 4 — customer accounts and cart:** three base64 parts under `artifacts/`, assembled using `scripts/assemble_phase4_overlay.sh`.
 - **Phase 5 — checkout and payment foundation:** `artifacts/MohanaFresh-Phase5-overlay.tar.xz`.
 - **Phase 6 — fulfilment, tracking, returns and refunds foundation:** `artifacts/MohanaFresh-Phase6-overlay.tar.xz`.
+- **Phase 7 — coupons and analytics:** `artifacts/MohanaFresh-Phase7-overlay.tar.xz`.
 
-Phase 1 and Phase 2 are complete source snapshots. Phase 3 is an overlay to apply on top of Phase 2. Phase 4 is an overlay to apply on top of Phase 3. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
+Phase 1 and Phase 2 are complete source snapshots. Phases 3–7 are incremental overlays and must be applied in order. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
 ## Assemble and apply Phase 3
 
@@ -56,6 +57,18 @@ tar -xJf artifacts/MohanaFresh-Phase6-overlay.tar.xz -C /path/to/phase5-project
 Apply `database/migrations/phase6_fulfilment.sql` after Phase 5. The package adds order stock reservations, dispatch/shipment records, tracking events, pre-shipment cancellations, configurable returns, inspection-based restocking, Razorpay refund state and COD collection/refund audit services. Read `docs/phase6-fulfilment.md` before applying.
 
 **Important:** implement `InventoryStockAdapter` against the actual Phase 2 inventory table and movement ledger, and connect the existing sessions, admin permissions, customer/admin routes and carrier callbacks before activating fulfilment. The overlay does not invent the compressed source's SQL schema or ship a live courier connection. Do not enable production dispatch/refunds until MySQL concurrency, webhook and end-to-end staging tests pass.
+
+## Apply Phase 7
+
+Extract the Phase 7 overlay over the Phase 6 project:
+
+```bash
+tar -xJf artifacts/MohanaFresh-Phase7-overlay.tar.xz -C /path/to/phase6-project
+```
+
+Apply `database/migrations/phase7_coupons_analytics.sql` once after Phase 5 and Phase 6 migrations. The package adds coupon campaign management, checkout coupon reservations/redemptions, and aggregate order/sales/product/coupon reporting with CSV export. Follow `docs/phase7-coupons-analytics.md` to wire the Phase 5 checkout adapter and payment-capture hook.
+
+**Important:** the package contains backend services/schema, not the admin pages, charts, navigation, route permissions or CSRF controllers. Wire these through the existing app's access-control patterns. Run staging MySQL concurrency tests for coupon caps and verify capture/failure/cancellation flows before enabling coupons in production.
 
 ## Phase 4 scope
 
