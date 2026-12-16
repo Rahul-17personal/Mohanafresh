@@ -2,45 +2,40 @@
 
 MohanaFresh is being developed as a modular PHP/MySQL e-commerce platform with a public storefront and a secure administration area.
 
-## Phase 1 source package
+## Project packages
 
-The complete Phase 1 project folder is stored in:
+- [Phase 1 foundation](artifacts/MohanaFresh-Phase1.tar.xz)
+- [Phase 2 admin dashboard and product management](artifacts/MohanaFresh-Phase2.tar.xz)
 
-`artifacts/MohanaFresh-Phase1.tar.xz`
+The archives are full source snapshots. Download and extract the required phase archive to a working directory.
 
-Download that archive and extract it from the repository root. It contains the initial PHP application structure, database schema and seed data, setup instructions, architecture notes, and generic SVG product placeholders.
+## Phase 2 delivered
 
-### Extract
-
-Linux/macOS:
-
-```bash
-tar -xJf artifacts/MohanaFresh-Phase1.tar.xz
-```
-
-Windows: use 7-Zip or another archive utility that supports `.tar.xz`.
+- Admin authentication, secure sessions, CSRF protection, login throttling and role-based permissions.
+- Dashboard metrics and recent activity.
+- Product create/edit, visibility controls, category filters and pagination.
+- Product variants, SKU, price checks and opening inventory.
+- Product image galleries, uploads, replacement, primary-image selection and removal.
+- Category management with safe deletion rules.
+- Inventory adjustment ledger, low-stock reporting and stock history.
 
 ## Technology
 
-- PHP with PDO and prepared statements
-- MySQL
+- PHP 8.2+ and PDO
+- MySQL 8.0.16+ or MariaDB 10.6+
 - HTML, CSS and JavaScript
-- Designed for deployment on standard PHP hosting
+- Intended for standard PHP shared hosting
 
-## Scope and status
+## Installation
 
-This is the Phase 1 foundation only. The production storefront, admin product-management interface, customer accounts, cart, checkout, Razorpay payments, order handling, shipping, coupons, notifications, and analytics are scheduled for later phases.
+Follow the README inside the extracted Phase 2 archive. It includes database import, environment setup, first Super Admin creation and hosting guidance.
 
-The sample product records are not published by default. Do not accept real orders until payment, order, inventory and security workflows have been implemented and tested.
+Keep the web document root pointed at `public_html/`. Keep `.env`, `app/`, `bin/`, `database/`, `docs/` and `storage/` outside the public web root where hosting permits.
 
-## Setup
+## Current status
 
-Follow the README inside the extracted project for database import, environment configuration, initial administrator setup and deployment guidance.
+Phase 2 provides the admin management foundation. The public storefront/CMS/SEO, customer accounts, shopping cart, checkout, Razorpay, orders, shipping, coupons, sales reports and final production hardening remain later phases.
 
-Replace generic artwork and sample content with approved MohanaFresh assets and verified product, pricing and compliance information before launch.
+**Do not accept real customer orders yet.** Payment, order, inventory reservation and customer-facing purchase workflows are not yet complete and tested.
 
-## Security
-
-- Do not commit production `.env` files or secrets.
-- Keep database and payment credentials outside the public web root where hosting permits.
-- Use HTTPS in production.
+New products are hidden by default. Replace generic placeholder artwork and sample catalogue content with approved MohanaFresh assets and verified legal, product and food-compliance details before publishing.

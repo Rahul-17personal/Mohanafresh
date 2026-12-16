@@ -1,2 +1,4 @@
--- MohanaFresh sample seed data.
--- No public products or credentials are created by this placeholder seed.
+-- MohanaFresh canonical Phase 2 seed data is included in
+-- artifacts/MohanaFresh-Phase2.tar.xz at:
+-- mohanafresh-phase2/database/seed.sql
+-- Extract that source package and import it after database.sql.

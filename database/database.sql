@@ -1,3 +1,4 @@
--- MohanaFresh initial schema placeholder.
--- Replace with the complete validated schema from the Phase 1 project archive before deployment.
-CREATE DATABASE IF NOT EXISTS mohanafresh CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- MohanaFresh canonical Phase 2 database schema is included in
+-- artifacts/MohanaFresh-Phase2.tar.xz at:
+-- mohanafresh-phase2/database/database.sql
+-- Extract that source package and import the full schema file.
