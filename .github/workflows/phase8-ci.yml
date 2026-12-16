@@ -1,0 +1,48 @@
+name: Phase 8 repository validation
+
+on:
+  push:
+    branches: [main, "phase8/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          find scripts -type f -name '*.sh' -print0 | while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done
+
+      - name: Validate base archives
+        run: |
+          set -euo pipefail
+          xz -t artifacts/MohanaFresh-Phase1.tar.xz
+          xz -t artifacts/MohanaFresh-Phase2.tar.xz
+          tar -tJf artifacts/MohanaFresh-Phase1.tar.xz >/dev/null
+          tar -tJf artifacts/MohanaFresh-Phase2.tar.xz >/dev/null
+          tar -tJf artifacts/MohanaFresh-Phase5-overlay.tar.xz >/dev/null
+          tar -tJf artifacts/MohanaFresh-Phase6-overlay.tar.xz >/dev/null
+
+      - name: Assemble and validate incremental overlays
+        run: |
+          set -euo pipefail
+          bash scripts/assemble_phase3_overlay.sh
+          bash scripts/assemble_phase4_overlay.sh
+          bash scripts/assemble_phase7_overlay.sh
+          tar -tJf artifacts/MohanaFresh-Phase3-overlay.tar.xz >/dev/null
+          tar -tJf artifacts/MohanaFresh-Phase4-overlay.tar.xz >/dev/null
+          tar -tJf artifacts/MohanaFresh-Phase7-overlay.tar.xz >/dev/null
