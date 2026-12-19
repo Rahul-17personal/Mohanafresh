@@ -18,5 +18,5 @@ cat \
 tar -tJf "$TMP" >/dev/null
 mv "$TMP" "$ARCHIVE"
 trap - EXIT
-printf 'Verified Phase 8 overlay: %s\\n' "$ARCHIVE"
-printf 'Extract this archive into the existing Phase 7 project directory.\\n'
+printf 'Verified Phase 8 overlay: %s\n' "$ARCHIVE"
+printf 'Extract this archive into the existing Phase 7 project directory.\n'
