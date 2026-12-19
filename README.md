@@ -14,6 +14,24 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 
 Phase 1 and Phase 2 are complete source snapshots. Phases 3–7 are incremental overlays and must be applied in order. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
+
+## Repair the Phase 2 database schema before import
+
+The Phase 2 snapshot places `guest_order_access_tokens` before `orders`, although the former has a foreign key to `orders(id)`. MySQL requires the referenced table to exist first. After extracting Phase 2 and before importing `database/database.sql`, run the repair script from the repository root:
+
+```bash
+php scripts/fix_phase2_database_order.php /path/to/phase2-project/database/database.sql
+```
+
+For the local Windows setup that uses the sibling `MohanaFresh-local` folder, run:
+
+```bash
+/c/xampp/php/php.exe scripts/fix_phase2_database_order.php ../MohanaFresh-local/database/database.sql
+```
+
+The script moves the guest order access-token table definition to immediately after the `orders` definition, validates the resulting order, and creates a backup beside the SQL file before writing. It is safe to run again after the schema has been corrected.
+
+
 ## Assemble and apply Phase 3
 
 From a clone of this repository, run:
