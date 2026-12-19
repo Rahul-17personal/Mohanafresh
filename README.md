@@ -11,8 +11,9 @@ MohanaFresh is a phased PHP/MySQL commerce website with a public storefront and 
 - **Phase 5 — checkout and payment foundation:** `artifacts/MohanaFresh-Phase5-overlay.tar.xz`.
 - **Phase 6 — fulfilment, tracking, returns and refunds foundation:** `artifacts/MohanaFresh-Phase6-overlay.tar.xz`.
 - **Phase 7 — coupons and analytics:** eleven base64 parts under `artifacts/`, assembled using `scripts/assemble_phase7_overlay.sh`.
+- **Phase 8 — storefront UI refresh:** three base64 parts under `artifacts/`, assembled using `scripts/assemble_phase8_overlay.sh`.
 
-Phase 1 and Phase 2 are complete source snapshots. Phases 3–7 are incremental overlays and must be applied in order. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
+Phase 1 and Phase 2 are complete source snapshots. Phases 3–7 are incremental overlays and must be applied in order. Phase 8 is an optional presentation-only overlay for the completed Phase 7 storefront. Preserve the current `.env`, product uploads, database content and private runtime data during upgrades.
 
 
 ## Repair the Phase 2 database schema before import
@@ -88,6 +89,20 @@ tar -xJf artifacts/MohanaFresh-Phase7-overlay.tar.xz -C /path/to/phase6-project
 Apply `database/migrations/phase7_coupons_analytics.sql` once after Phase 5 and Phase 6 migrations. The package adds coupon campaign management, checkout coupon reservations/redemptions, and aggregate order/sales/product/coupon reporting with CSV export. Follow `docs/phase7-coupons-analytics.md` to wire the Phase 5 checkout adapter and payment-capture hook.
 
 **Important:** the package contains backend services/schema, not the admin pages, charts, navigation, route permissions or CSRF controllers. Wire these through the existing app's access-control patterns. Run staging MySQL concurrency tests for coupon caps and verify capture/failure/cancellation flows before enabling coupons in production.
+
+
+## Apply Phase 8 — storefront UI refresh
+
+From the repository root, assemble and verify the Phase 8 archive:
+
+```bash
+bash scripts/assemble_phase8_overlay.sh
+tar -xJf artifacts/MohanaFresh-Phase8-ui-overlay.tar.xz -C ../MohanaFresh-local
+```
+
+The example extraction path assumes the repository clone and `MohanaFresh-local` are sibling folders under `C:\\xampp\\htdocs`. Adjust the destination if your local folders differ.
+
+Back up the four matching application files before extraction. Phase 8 refreshes the homepage, shared public navigation, responsive styling and product-card presentation. Homepage categories/products continue to use the existing database catalogue and customer/cart/newsletter routes remain in place. This is a UI-only overlay: **no SQL migration is required**. It does not activate direct add-to-cart, checkout, payment, shipment, refund or coupon flows. See `docs/phase8-storefront-ui-refresh.md` for the file list and staging notes.
 
 ## Phase 4 scope
 
