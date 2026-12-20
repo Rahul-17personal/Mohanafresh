@@ -507,6 +507,7 @@ if ($imageErrors !== []) {
 
 $categoryIds = [];
 $productIds = [];
+$imageMappingsApplied = 0;
 $pdo->beginTransaction();
 try {
     $categoryFind = $pdo->prepare('SELECT id FROM categories WHERE slug = :slug LIMIT 1');
@@ -636,6 +637,7 @@ try {
                     'alt_text' => $product['image_alt'],
                 ]);
             }
+            $imageMappingsApplied++;
         }
     }
 
@@ -650,7 +652,8 @@ try {
 echo "\nImport completed successfully.\n";
 echo "Products imported/updated: " . count($productIds) . "\n";
 echo "Variants imported/updated: {$totalVariants}\n";
-echo "Product images set: " . count($preparedImages) . "\n";
+echo "Unique image files stored: " . count($preparedImages) . "\n";
+echo "Product-image mappings applied: {$imageMappingsApplied}\n";
 echo "Active products follow Shopify active + published status; archived/draft products remain hidden.\n";
 echo "Generated internal SKUs where Shopify SKU was blank (all blank SKUs in supplied export).\n";
 echo "Images saved under: {$destinationDir}\n";
