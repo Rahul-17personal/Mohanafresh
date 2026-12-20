@@ -140,7 +140,6 @@ function render_mohanafresh_legal_page(string $key): void
         </article>
       </div>
     </div>
-    <link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
     <?php
     public_footer();
 }
