@@ -49,14 +49,6 @@ public_header(
 ?>
 
 <div class="mf-home-redesign">
-  <div class="mf-showcase-announcement">
-    <div class="mf-showcase-container">
-      <span>THE MOHANAFRESH PANTRY EDIT</span>
-      <span>Everyday favourites, all in one place <b aria-hidden="true">✳</b></span>
-      <a href="<?= e(site_url('products/')) ?>">Explore the range <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-
   <section class="mf-showcase-hero" aria-labelledby="mf-showcase-title">
     <div class="mf-showcase-container mf-showcase-hero-grid">
       <div class="mf-showcase-hero-copy">
