@@ -22,6 +22,7 @@ function mohanafresh_legal_documents(): array
                 ['title' => '8. Your choices and requests', 'body' => '<p>Subject to applicable law and legitimate record-keeping requirements, you may contact us to request access to, correction of or deletion of personal information, withdraw a consent you previously gave, or raise a concern about how your information is handled. We may need to verify your identity before acting on a request. We may retain information that we must keep for legal, tax, security or dispute-resolution purposes.</p>'],
                 ['title' => '9. Children', 'body' => '<p>The online storefront is intended for adults who can make purchases under applicable law. We do not knowingly seek to collect personal information directly from children. A parent or lawful guardian should contact us if they believe a child has provided personal information to the website.</p>'],
                 ['title' => '10. Changes to this Policy', 'body' => '<p>We may update this Policy when our website, services or legal obligations change. The revised version will be published on this page with an updated date. Material changes may also be communicated through the website or the contact details associated with an account or order.</p>'],
+                ['title' => '11. Raising a privacy or customer grievance', 'body' => '<p>If you have a concern about this Policy, your personal information or a customer order, please contact MohanaFresh using the grievance or customer-support details displayed below. We will acknowledge consumer grievances within 48 hours and work to redress them within one month of receipt, in accordance with applicable e-commerce requirements. Privacy requests will be handled under the data-protection requirements applicable to the request.</p>'],
             ],
         ],
         'cancellation' => [
@@ -97,6 +98,11 @@ function render_mohanafresh_legal_page(string $key): void
     $phone = trim(site_setting('contact_phone_primary', ''));
     $phone2 = trim(site_setting('contact_phone_secondary', ''));
     $whatsapp = trim(site_setting('whatsapp_number', ''));
+    $legalEntity = trim(site_setting('legal_entity_name', ''));
+    $businessAddress = trim(site_setting('registered_business_address', ''));
+    $grievanceName = trim(site_setting('grievance_officer_name', ''));
+    $grievanceEmail = trim(site_setting('grievance_officer_email', ''));
+    $grievancePhone = trim(site_setting('grievance_officer_phone', ''));
     $lastUpdated = '20 December 2026';
 
     public_header($document['title'], $document['intro'], site_url(basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''))));
@@ -136,6 +142,20 @@ function render_mohanafresh_legal_page(string $key): void
               <?php if ($whatsapp !== ''): ?><a href="https://wa.me/<?= e(preg_replace('/[^0-9]/', '', $whatsapp) ?? '') ?>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><?php endif; ?>
               <a href="<?= e(site_url('contact-us')) ?>">Contact form <span aria-hidden="true">↗</span></a>
             </div>
+            <?php if ($legalEntity !== '' || $businessAddress !== ''): ?>
+              <div class="mf-legal-business-details">
+                <?php if ($legalEntity !== ''): ?><p><strong>Legal entity:</strong> <?= e($legalEntity) ?></p><?php endif; ?>
+                <?php if ($businessAddress !== ''): ?><p><strong>Registered business address:</strong> <?= nl2br(e($businessAddress)) ?></p><?php endif; ?>
+              </div>
+            <?php endif; ?>
+            <?php if ($grievanceName !== '' || $grievanceEmail !== '' || $grievancePhone !== ''): ?>
+              <div class="mf-legal-grievance-details">
+                <h3>Grievance Officer</h3>
+                <?php if ($grievanceName !== ''): ?><p><strong>Name:</strong> <?= e($grievanceName) ?></p><?php endif; ?>
+                <?php if ($grievanceEmail !== ''): ?><p><strong>Email:</strong> <a href="mailto:<?= e($grievanceEmail) ?>"><?= e($grievanceEmail) ?></a></p><?php endif; ?>
+                <?php if ($grievancePhone !== ''): ?><p><strong>Phone:</strong> <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $grievancePhone) ?? '') ?>"><?= e($grievancePhone) ?></a></p><?php endif; ?>
+              </div>
+            <?php endif; ?>
           </section>
         </article>
       </div>
