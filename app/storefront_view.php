@@ -39,7 +39,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-premium.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-impact.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-kinetic.css?v=1')) ?>">
-  <link rel="stylesheet" href="<?= e(site_asset('css/storefront-refined.css?v=3')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/storefront-refined.css?v=4')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=6')) ?>" defer></script>
 </head>
