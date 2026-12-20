@@ -146,3 +146,7 @@ The submitted MohanaFresh product image manifest and safe importer are available
 - Guide: `docs/product-image-import.md`.
 
 The importer maps images to existing product records by normalized product name. It does not create products or change prices, stock or categories.
+
+## Shopify catalogue import
+
+To import the private Shopify Products and Inventory CSV exports together with the repository product-image map, use `scripts/import_shopify_catalogue.php`. It is dry-run by default, creates deterministic internal SKUs if the source SKU fields are blank, preserves archived/draft visibility, and uses available inventory quantities. See `docs/shopify-catalogue-import.md` for the exact XAMPP commands. Do not commit the raw Shopify exports; they contain operational price and stock data.
