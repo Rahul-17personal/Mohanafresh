@@ -22,7 +22,8 @@ $Files = @(
     @{ Path = "public_html\assets\js\home-interactions.js"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-polish.css"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-premium.css"; IsPhp = $false },
-    @{ Path = "public_html\assets\css\storefront-impact.css"; IsPhp = $false }
+    @{ Path = "public_html\assets\css\storefront-impact.css"; IsPhp = $false },
+    @{ Path = "public_html\assets\css\storefront-kinetic.css"; IsPhp = $false }
 )
 
 # Validate all source files and PHP syntax before touching the local application.
