@@ -104,6 +104,24 @@ The example extraction path assumes the repository clone and `MohanaFresh-local`
 
 Back up the four matching application files before extraction. Phase 8 refreshes the homepage, shared public navigation, responsive styling and product-card presentation. Homepage categories/products continue to use the existing database catalogue and customer/cart/newsletter routes remain in place. This is a UI-only overlay: **no SQL migration is required**. It does not activate direct add-to-cart, checkout, payment, shipment, refund or coupon flows. See `docs/phase8-storefront-ui-refresh.md` for the file list and staging notes.
 
+## Legal policies, sitemap and MohanaFresh Journal
+
+The current storefront adds the following public pages:
+
+- `privacy-policy.php`
+- `cancellation-policy.php`
+- `shipping-policy.php`
+- `refund-policy.php` (also linked as Returns & Refunds)
+- `terms-of-service.php`
+- `sitemap.php` — generated from active database categories and products
+- `blogs/` — journal index with individual article pages at `blogs/article.php?slug=...`
+
+The journal content is maintained in `app/blog_content.php`. The legal policy copy is maintained in `app/legal_pages.php`. Contact email and phone details are read from public website settings at render time.
+
+Before publishing these pages on a live store, add and verify the operating legal entity name, registered/principal business address, customer-support contact details and designated grievance contact. Have the final policies reviewed for the actual order, payment, shipping and refund operations that are enabled. Do not publish any support email, phone number, address, tax or licence detail until it has been verified.
+
+The local PowerShell storefront deployment script copies the policy pages, sitemap, journal pages, shared content files and their stylesheets. It backs up replaced application files and does not alter `.env`, the database or product uploads.
+
 ## Phase 4 scope
 
 - Customer registration and sign-in with hashed passwords and login throttling.
