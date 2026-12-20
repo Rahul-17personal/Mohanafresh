@@ -34,7 +34,8 @@ function public_product_select(): string
     return "SELECT p.*, c.name AS category_name, c.slug AS category_slug,
         (SELECT pi.image_path FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_path,
         (SELECT MIN(CASE WHEN pv.sale_price IS NOT NULL THEN pv.sale_price ELSE pv.regular_price END) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1) AS starting_price,
-        (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1 AND pv.stock_quantity > 0) AS stocked_variants
+        (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1 AND pv.stock_quantity > 0) AS stocked_variants,
+        (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1) AS variant_count
         FROM products p LEFT JOIN categories c ON c.id = p.category_id";
 }
 
@@ -52,7 +53,16 @@ function public_product_card_data(int $limit = 8, bool $featuredOnly = false): a
 function public_categories(int $limit = 8): array
 {
     $limit = max(1, min(20, $limit));
-    $sql = "SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.is_active = 1) AS product_count
+    $sql = "SELECT c.*,
+                (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.is_active = 1) AS product_count,
+                COALESCE(NULLIF(c.image_path, ''), (
+                    SELECT pi.image_path
+                    FROM products p
+                    INNER JOIN product_images pi ON pi.product_id = p.id
+                    WHERE p.category_id = c.id AND p.is_active = 1
+                    ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC
+                    LIMIT 1
+                )) AS category_image_path
             FROM categories c WHERE c.is_active = 1
             ORDER BY c.sort_order ASC, c.name ASC LIMIT {$limit}";
     return database_connection()->query($sql)->fetchAll();
@@ -209,7 +219,7 @@ function render_product_card(array $product): void
         <h3><a href="<?= e($productUrl) ?>"><?= e($productName) ?></a></h3>
         <p><?= e($productDescription) ?></p>
         <div class="product-card-bottom"><strong><?= e($productPrice) ?></strong><span class="product-availability-text <?= $isAvailable ? 'is-available' : 'is-unavailable' ?>"><i aria-hidden="true"></i><?= e($availability) ?></span></div>
-        <a class="product-card-action" href="<?= e($productUrl) ?>">View product <span aria-hidden="true">↗</span></a>
+        <a class="product-card-action" href="<?= e($productUrl) ?>"><?= (int) ($product['variant_count'] ?? 0) > 1 ? 'Choose a pack' : 'View product' ?> <span aria-hidden="true">↗</span></a>
       </div>
     </article>
     <?php
