@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/app/storefront.php';
 require_once dirname(__DIR__) . '/app/storefront_view.php';
+require_once dirname(__DIR__) . '/app/blog_content.php';
 
 $categories = public_categories(8);
 $products = public_product_card_data(12, false);
 $heroProducts = array_slice($products, 0, 3);
+$journalPosts = array_slice(mohanafresh_blog_posts(), 0, 3);
 
 $comboCategory = null;
 foreach ($categories as $category) {
@@ -219,6 +221,25 @@ public_header(
         <h2>For the everyday meals, and all the moments around them.</h2>
         <p>Our pantry brings together edible oils, spices, staples and combo packs in one place — so it feels a little easier to find what your kitchen needs.</p>
         <a class="mf-showcase-text-link" href="<?= e(site_url('about-us')) ?>">Get to know MohanaFresh <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mf-home-journal">
+    <div class="mf-showcase-container">
+      <div class="mf-home-journal-head">
+        <div><span class="mf-showcase-overline">NOTES FROM OUR KITCHEN</span><h2>From the MohanaFresh Journal</h2><p>Ingredient guides, pantry tips and simple ideas for the everyday table.</p></div>
+        <a class="mf-home-journal-link" href="<?= e(site_url('blogs/')) ?>">Explore all stories ↗</a>
+      </div>
+      <div class="mf-home-journal-grid">
+        <?php foreach ($journalPosts as $post): ?>
+          <a class="mf-home-journal-card" href="<?= e(site_url('blogs/article.php?slug=' . rawurlencode((string) $post['slug']))) ?>">
+            <small><?= e((string) $post['category']) ?> · <?= e((string) $post['read_time']) ?></small>
+            <strong><?= e((string) $post['title']) ?></strong>
+            <p><?= e((string) $post['excerpt']) ?></p>
+            <span>Read article ↗</span>
+          </a>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
