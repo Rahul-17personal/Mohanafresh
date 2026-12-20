@@ -1,0 +1,32 @@
+/* Official MohanaFresh logo usage across the shared public storefront. */
+.mf-brand-lockup{
+  display:flex!important;align-items:center;justify-content:flex-start;
+  width:142px;min-width:0;height:94px;overflow:hidden;text-decoration:none
+}
+.mf-brand-lockup .mf-brand-logo-image{
+  display:block;width:136px;height:94px;max-width:100%;
+  object-fit:contain;object-position:center;image-rendering:auto
+}
+.mf-footer-brand{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:150px;height:116px;margin-bottom:7px;padding:5px 7px;
+  overflow:hidden;border:1px solid rgba(36,67,43,.12);border-radius:9px;
+  background:#f8f4e8;text-decoration:none
+}
+.mf-footer-brand .mf-brand-logo-image{
+  display:block;width:140px;height:106px;max-width:100%;object-fit:contain
+}
+@media(max-width:1200px){
+  .mf-brand-lockup{width:132px;height:88px}
+  .mf-brand-lockup .mf-brand-logo-image{width:128px;height:88px}
+}
+@media(max-width:900px){
+  .mf-brand-lockup{width:116px;height:82px}
+  .mf-brand-lockup .mf-brand-logo-image{width:112px;height:82px}
+}
+@media(max-width:640px){
+  .mf-brand-lockup{width:105px;height:72px}
+  .mf-brand-lockup .mf-brand-logo-image{width:101px;height:72px}
+  .mf-footer-brand{width:132px;height:102px}
+  .mf-footer-brand .mf-brand-logo-image{width:124px;height:94px}
+}
