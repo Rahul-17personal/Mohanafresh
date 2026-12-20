@@ -51,5 +51,4 @@ $related = array_slice($related ?: array_values(array_filter($posts, static fn(a
     </aside>
   </div>
 </div>
-<link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
 <?php public_footer(); ?>
