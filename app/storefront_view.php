@@ -36,7 +36,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/quick-commerce.css?v=2')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-polish.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
-  <script src="<?= e(site_asset('js/home-interactions.js?v=2')) ?>" defer></script>
+  <script src="<?= e(site_asset('js/home-interactions.js?v=3')) ?>" defer></script>
 </head>
 <body>
 <a class="mf-skip-link" href="#main-content">Skip to main content</a>
