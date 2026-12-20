@@ -104,6 +104,73 @@
       });
     });
 
+    // Product spotlight carousel: auto-rotate, pause on interaction and respect reduced motion.
+    const heroCarousel = document.querySelector('[data-mf-hero]');
+    if (heroCarousel) {
+      const heroSlides = Array.from(heroCarousel.querySelectorAll('[data-mf-hero-slide]'));
+      const heroCurrent = heroCarousel.querySelector('[data-mf-hero-current]');
+      const heroProgress = heroCarousel.querySelector('[data-mf-hero-progress]');
+      const heroPrev = heroCarousel.querySelector('[data-mf-hero-prev]');
+      const heroNext = heroCarousel.querySelector('[data-mf-hero-next]');
+      const heroMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const heroDuration = 6000;
+      let heroIndex = Math.max(0, heroSlides.findIndex(slide => slide.classList.contains('is-active')));
+      let heroTimer = null;
+      const paintHeroProgress = () => {
+        if (!heroProgress) return;
+        heroProgress.classList.remove('is-running');
+        void heroProgress.offsetWidth;
+        if (!heroMotionQuery || !heroMotionQuery.matches) heroProgress.classList.add('is-running');
+      };
+      const showHeroSlide = nextIndex => {
+        if (!heroSlides.length) return;
+        heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((slide, index) => {
+          const active = index === heroIndex;
+          slide.hidden = !active;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          const link = slide.querySelector('.mf-stage-packshot');
+          if (link) link.tabIndex = active ? 0 : -1;
+        });
+        if (heroCurrent) heroCurrent.textContent = String(heroIndex + 1).padStart(2, '0');
+        paintHeroProgress();
+      };
+      const stopHeroRotation = () => {
+        if (heroTimer) window.clearInterval(heroTimer);
+        heroTimer = null;
+        if (heroProgress) heroProgress.classList.remove('is-running');
+      };
+      const startHeroRotation = () => {
+        stopHeroRotation();
+        if (heroSlides.length < 2 || (heroMotionQuery && heroMotionQuery.matches) || document.hidden) return;
+        paintHeroProgress();
+        heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), heroDuration);
+      };
+      if (heroSlides.length) showHeroSlide(heroIndex);
+      if (heroSlides.length > 1) {
+        if (heroPrev) heroPrev.addEventListener('click', () => { showHeroSlide(heroIndex - 1); startHeroRotation(); });
+        if (heroNext) heroNext.addEventListener('click', () => { showHeroSlide(heroIndex + 1); startHeroRotation(); });
+        heroCarousel.addEventListener('mouseenter', stopHeroRotation);
+        heroCarousel.addEventListener('mouseleave', startHeroRotation);
+        heroCarousel.addEventListener('focusin', stopHeroRotation);
+        heroCarousel.addEventListener('focusout', event => {
+          if (!heroCarousel.contains(event.relatedTarget)) startHeroRotation();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopHeroRotation(); else startHeroRotation();
+        });
+        if (heroMotionQuery) {
+          const onMotionChange = () => {
+            if (heroMotionQuery.matches) stopHeroRotation(); else startHeroRotation();
+          };
+          if (heroMotionQuery.addEventListener) heroMotionQuery.addEventListener('change', onMotionChange);
+          else if (heroMotionQuery.addListener) heroMotionQuery.addListener(onMotionChange);
+        }
+        startHeroRotation();
+      }
+    }
+
     // Live product search: filter the server-rendered product shortlist without another request.
     const liveSearchForm = document.querySelector('[data-mf-live-search]');
     const liveSearchInput = document.querySelector('[data-mf-live-search-input]');
