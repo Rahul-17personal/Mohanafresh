@@ -35,6 +35,8 @@ function public_product_select(): string
         (SELECT pi.image_path FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_path,
         (SELECT MIN(CASE WHEN pv.sale_price IS NOT NULL THEN pv.sale_price ELSE pv.regular_price END) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1) AS starting_price,
         (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1 AND pv.stock_quantity > 0) AS stocked_variants,
+        (SELECT pv.id FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1 AND pv.stock_quantity > 0 ORDER BY COALESCE(pv.sale_price, pv.regular_price) ASC, pv.net_quantity ASC, pv.id ASC LIMIT 1) AS quick_add_variant_id,
+        (SELECT pv.variant_name FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1 AND pv.stock_quantity > 0 ORDER BY COALESCE(pv.sale_price, pv.regular_price) ASC, pv.net_quantity ASC, pv.id ASC LIMIT 1) AS quick_add_variant_name,
         (SELECT COUNT(*) FROM product_variants pv WHERE pv.product_id = p.id AND pv.is_active = 1) AS variant_count
         FROM products p LEFT JOIN categories c ON c.id = p.category_id";
 }
@@ -198,6 +200,9 @@ function render_product_card(array $product): void
     $availability = product_availability_label($product);
     $image = public_product_image($product);
     $isAvailable = $availability === 'Available';
+    $quickAddVariantId = (int) ($product['quick_add_variant_id'] ?? 0);
+    $quickAddVariantName = trim((string) ($product['quick_add_variant_name'] ?? ''));
+    $canQuickAdd = $isAvailable && $quickAddVariantId > 0;
     $productUrl = site_url('products/' . rawurlencode($slug));
     $productName = (string) ($product['name'] ?? 'MohanaFresh product');
     $productDescription = (string) ($product['short_description'] ?: 'Explore product details and available pack sizes.');
@@ -219,7 +224,24 @@ function render_product_card(array $product): void
         <h3><a href="<?= e($productUrl) ?>"><?= e($productName) ?></a></h3>
         <p><?= e($productDescription) ?></p>
         <div class="product-card-bottom"><strong><?= e($productPrice) ?></strong><span class="product-availability-text <?= $isAvailable ? 'is-available' : 'is-unavailable' ?>"><i aria-hidden="true"></i><?= e($availability) ?></span></div>
-        <a class="product-card-action" href="<?= e($productUrl) ?>"><?= (int) ($product['variant_count'] ?? 0) > 1 ? 'Choose a pack' : 'View product' ?> <span aria-hidden="true">↗</span></a>
+        <?php if ($canQuickAdd): ?>
+          <form class="mf-add-to-cart-form" action="<?= e(site_url('cart-action.php')) ?>" method="post">
+            <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+            <input type="hidden" name="action" value="add">
+            <input type="hidden" name="cart_action" value="add">
+            <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
+            <input type="hidden" name="variant_id" value="<?= $quickAddVariantId ?>">
+            <input type="hidden" name="quantity" value="1">
+            <button class="product-card-action mf-add-to-cart-button" type="submit" name="add_to_cart" value="1" aria-label="Add <?= e($productName) ?> (<?= e($quickAddVariantName !== '' ? $quickAddVariantName : 'selected pack') ?>) to cart">
+              <span>Add to cart</span><span class="mf-add-to-cart-icon" aria-hidden="true">+</span>
+            </button>
+            <?php if ($quickAddVariantName !== ''): ?><small class="mf-add-to-cart-variant">Quick add: <?= e($quickAddVariantName) ?></small><?php endif; ?>
+          </form>
+        <?php else: ?>
+          <a class="product-card-action mf-product-unavailable-action" href="<?= e($productUrl) ?>">
+            <span><?= $isAvailable ? 'Choose a pack' : e($availability) ?></span><span aria-hidden="true">↗</span>
+          </a>
+        <?php endif; ?>
       </div>
     </article>
     <?php
