@@ -51,7 +51,16 @@ The import files contain internal stock and pricing data. Do not place them insi
 
 ## Run a dry run first
 
-Use the XAMPP PHP executable because it has the MySQL PDO driver enabled:
+The easiest option is the file-picker runner. From PowerShell, run it from your repository checkout:
+
+\`\`\`powershell
+Set-Location C:\\xampp\\htdocs\\MohanaFresh
+.\\scripts\\run_shopify_catalogue_preview.ps1
+\`\`\`
+
+It opens one file picker for the Products Export and one for the Inventory Export, then runs a read-only preview using XAMPP PHP. It assumes the assembled application is at `C:\\xampp\\htdocs\\MohanaFresh-local`.
+
+For manual execution, use the XAMPP PHP executable because it has the MySQL PDO driver enabled:
 
 ```powershell
 $php = 'C:\xampp\php\php.exe'
