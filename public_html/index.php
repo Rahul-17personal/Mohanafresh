@@ -7,6 +7,16 @@ require_once dirname(__DIR__) . '/app/storefront_view.php';
 $categories = public_categories(10);
 $featuredProducts = public_product_card_data(12, true);
 $products = $featuredProducts ?: public_product_card_data(12, false);
+$comboCategory = null;
+foreach ($categories as $category) {
+  if (stripos((string) ($category['name'] ?? ''), 'combo') !== false) {
+    $comboCategory = $category;
+    break;
+  }
+}
+$comboProducts = $comboCategory
+  ? public_products(['category' => (string) $comboCategory['slug']])['items']
+  : [];
 $heroAsset = site_asset('images/campaign/mf-pantry-hero.svg');
 $heroTitle = site_setting('hero_heading', 'Everyday pantry favourites, all in one place.');
 $heroCopy = site_setting('hero_subheading', 'Explore oils, spices and everyday essentials from the MohanaFresh collection.');
@@ -33,7 +43,7 @@ public_header('MohanaFresh | Shop everyday pantry essentials', $heroCopy, site_u
   $promoPalettes = ['qc-promo-green', 'qc-promo-gold', 'qc-promo-coral'];
   $promoKickers = ['FROM THE PANTRY', 'COOK SOMETHING GOOD', 'MAKE IT EVERYDAY'];
   foreach (array_slice($categories, 0, 3) as $index => $category):
-    $categoryImage = trim((string) ($category['image_path'] ?? ''));
+    $categoryImage = trim((string) ($category['category_image_path'] ?? $category['image_path'] ?? ''));
     if ($categoryImage === '') {
       $categoryImage = $index === 1 ? '/assets/images/placeholders/spices-category.svg' : '/assets/images/placeholders/oils-category.svg';
     }
@@ -82,10 +92,23 @@ public_header('MohanaFresh | Shop everyday pantry essentials', $heroCopy, site_u
   <?php endif; ?>
 </section>
 
+<section class="qc-budget-section container" aria-labelledby="qc-budget-title">
+  <div class="qc-section-heading" data-reveal>
+    <div><span class="qc-section-kicker">SHOP YOUR WAY</span><h2 id="qc-budget-title">Find something within your budget</h2><p>Start with a price range and explore matching products.</p></div>
+    <a href="<?= e(site_url('products/')) ?>" class="qc-view-all">Browse all products <span>↗</span></a>
+  </div>
+  <div class="qc-budget-grid">
+    <a class="qc-budget-card qc-budget-sage" href="<?= e(site_url('products/?max=100')) ?>"><span>Under</span><strong>₹100</strong><small>Everyday little picks</small><b aria-hidden="true">↗</b></a>
+    <a class="qc-budget-card qc-budget-cream" href="<?= e(site_url('products/?min=100&max=250')) ?>"><span>Between</span><strong>₹100–₹250</strong><small>Pantry essentials</small><b aria-hidden="true">↗</b></a>
+    <a class="qc-budget-card qc-budget-peach" href="<?= e(site_url('products/?min=250&max=500')) ?>"><span>Between</span><strong>₹250–₹500</strong><small>Stock-up favourites</small><b aria-hidden="true">↗</b></a>
+    <a class="qc-budget-card qc-budget-green" href="<?= e(site_url('products/?min=500')) ?>"><span>Starting from</span><strong>₹500+</strong><small>Value-size selections</small><b aria-hidden="true">↗</b></a>
+  </div>
+</section>
+
 <section class="qc-products-section">
   <div class="container">
     <div class="qc-section-heading" data-reveal>
-      <div><span class="qc-section-kicker">SELECTED FOR YOUR PANTRY</span><h2>Popular right now</h2><p>Browse products currently listed in the MohanaFresh catalogue.</p></div>
+      <div><span class="qc-section-kicker">EXPLORE THE COLLECTION</span><h2>Pantry favourites</h2><p>Browse products currently listed in the MohanaFresh catalogue.</p></div>
       <div class="qc-shelf-controls"><a href="<?= e(site_url('products/')) ?>" class="qc-view-all">Shop all <span>↗</span></a><button type="button" data-rail-prev="qc-popular" aria-label="Scroll products left">‹</button><button type="button" data-rail-next="qc-popular" aria-label="Scroll products right">›</button></div>
     </div>
     <?php if ($products): ?>
@@ -97,6 +120,20 @@ public_header('MohanaFresh | Shop everyday pantry essentials', $heroCopy, site_u
     <?php endif; ?>
   </div>
 </section>
+
+<?php if ($comboProducts): ?>
+<section class="qc-products-section qc-combo-shelf">
+  <div class="container">
+    <div class="qc-section-heading" data-reveal>
+      <div><span class="qc-section-kicker">CURATED COMBINATIONS</span><h2>Combo packs for your kitchen</h2><p>Explore convenient combinations from the MohanaFresh range.</p></div>
+      <a href="<?= e(site_url('products/?category=' . rawurlencode((string) $comboCategory['slug']))) ?>" class="qc-view-all">View combo packs <span>↗</span></a>
+    </div>
+    <div class="qc-product-window">
+      <div class="qc-product-rail mf-product-rail"><?php foreach ($comboProducts as $product) { render_product_card($product); } ?></div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <section class="qc-service-strip container">
   <div><span class="qc-service-icon">⌕</span><span><strong>Easy to explore</strong><small>Find products by category or search</small></span></div>
