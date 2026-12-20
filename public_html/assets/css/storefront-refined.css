@@ -428,3 +428,120 @@ body:has(.mf-stage-hero) .mf-footer .footer-bottom{border-color:rgba(255,255,255
   .mf-product-card .mf-add-to-cart-icon{width:22px;height:22px;font-size:17px}
   .mf-product-card .mf-add-to-cart-variant{font-size:8px}
 }
+
+
+/* Readability pass: larger body copy, navigation and shopping controls. */
+body:has(.mf-stage-hero){font-size:16px;line-height:1.55}
+
+/* Store header should remain easy to scan at normal desktop zoom. */
+.qc-brand .brand-name strong{font-size:23px;letter-spacing:-.8px}
+.qc-brand .brand-name small{font-size:9.5px;line-height:1.45;letter-spacing:.65px}
+.qc-delivery-prompt small{font-size:9px}
+.qc-delivery-prompt strong{font-size:13.5px}
+.qc-header-search{height:49px}
+.qc-header-search input{font-size:14px}
+.qc-header-search button{font-size:12.5px}
+.qc-saved-trigger,.qc-account-link{font-size:13.5px}
+.qc-cart-link{font-size:13.5px;padding:12px 16px}
+.qc-category-nav .category-nav-inner{min-height:47px}
+.qc-category-nav a{font-size:13px}
+
+/* Hero copy: comfortable reading size without making the headline dominate. */
+.mf-stage-kicker{font-size:10px;letter-spacing:1.8px}
+.mf-stage-copy h1{font-size:clamp(50px,5.15vw,76px);line-height:1.02}
+.mf-stage-copy>p{font-size:16px;line-height:1.8;max-width:475px}
+.mf-stage-cta{min-height:53px;padding:0 22px;font-size:13px}
+.mf-stage-link{font-size:13px}
+.mf-stage-note strong{font-size:12px}
+.mf-stage-note small{font-size:11px}
+.mf-stage-bottomline{font-size:9.5px;letter-spacing:1.25px}
+.mf-stage-price-tag small{font-size:8px}
+.mf-stage-price-tag strong{font-size:22px}
+.mf-stage-price-tag span{font-size:9px}
+
+/* Section titles and explanatory copy. */
+.mf-home-overline{font-size:10px;letter-spacing:1.4px}
+.mf-home-section-head h2{font-size:clamp(31px,2.7vw,39px);line-height:1.16}
+.mf-home-section-head p{font-size:14px;line-height:1.65}
+.mf-home-text-link{font-size:12.5px}
+.mf-home-ribbon-track span{font-size:9.5px;letter-spacing:1.55px}
+
+/* Category tiles and budget shortcuts: labels must be readable, not decorative microcopy. */
+.mf-home-category-name{font-size:15px;line-height:1.35}
+.mf-home-category-count{font-size:11.5px}
+.mf-home-category-count b{font-size:15px}
+.mf-home-budget-card>small{font-size:9px;letter-spacing:1.1px}
+.mf-home-budget-card strong{font-size:25px;line-height:1.2}
+.mf-home-budget-card>span{font-size:12px}
+
+/* Product tiles: bring name, details, price and CTA to a comfortable size. */
+.mf-home-product-grid .product-category{font-size:10px;letter-spacing:.9px}
+.mf-home-product-grid .product-card-copy h3{font-size:16px;line-height:1.4}
+.mf-home-product-grid .product-card-copy>p{font-size:12.5px;line-height:1.6;min-height:58px}
+.mf-home-product-grid .product-card-bottom>strong{font-size:17px}
+.mf-home-product-grid .product-availability-text{font-size:10.5px}
+.mf-product-card .mf-add-to-cart-button,
+.mf-product-card .mf-product-unavailable-action{min-height:52px;padding:0 17px;font-size:13px}
+.mf-product-card .mf-add-to-cart-icon{width:27px;height:27px;font-size:20px}
+.mf-product-card .mf-add-to-cart-variant{font-size:10px}
+
+/* Story, value props, combo list and newsletter copy. */
+.mf-home-combo-copy p,.mf-home-story-copy p{font-size:14px;line-height:1.8}
+.mf-home-combo-product strong{font-size:13.5px}
+.mf-home-combo-product small{font-size:12px}
+.mf-home-value-item strong{font-size:13px}
+.mf-home-value-item small{font-size:11.5px}
+.mf-home-newsletter p{font-size:13px;line-height:1.7}
+.mf-home-newsletter-form input{font-size:14px}
+.mf-home-newsletter-form button{font-size:12px}
+
+/* Keep the larger type balanced on medium screens. */
+@media(max-width:1280px){
+  .qc-brand .brand-name strong{font-size:21px}
+  .qc-category-nav a{font-size:12px}
+  .mf-home-product-grid .product-card-copy h3{font-size:15px}
+  .mf-home-product-grid .product-card-copy>p{font-size:12px}
+}
+@media(max-width:950px){
+  .qc-brand .brand-name small{font-size:8.5px}
+  .qc-header-search input{font-size:13px}
+  .qc-category-nav a{font-size:11.5px}
+  .mf-stage-copy>p{font-size:14px}
+  .mf-home-category-name{font-size:13px}
+  .mf-home-product-grid .product-card-copy h3{font-size:14px}
+}
+@media(max-width:640px){
+  body:has(.mf-stage-hero){font-size:14px}
+  .qc-brand .brand-name strong{font-size:18px}
+  .qc-brand .brand-name small{font-size:7.5px}
+  .qc-saved-trigger,.qc-account-link,.qc-cart-link{font-size:11px}
+  .qc-category-nav a{font-size:10.5px}
+  .mf-stage-kicker{font-size:8.5px}
+  .mf-stage-copy h1{font-size:clamp(40px,11vw,56px)}
+  .mf-stage-copy>p{font-size:12.5px}
+  .mf-stage-cta,.mf-stage-link{font-size:10.5px}
+  .mf-stage-note strong{font-size:10.5px}
+  .mf-stage-note small{font-size:9.5px}
+  .mf-home-overline{font-size:8px}
+  .mf-home-section-head h2{font-size:27px}
+  .mf-home-section-head p{font-size:11px}
+  .mf-home-category-name{font-size:12px}
+  .mf-home-category-count{font-size:9.5px}
+  .mf-home-budget-card strong{font-size:19px}
+  .mf-home-budget-card>small{font-size:7.5px}
+  .mf-home-budget-card>span{font-size:9.5px}
+  .mf-home-product-grid .product-card-copy h3{font-size:12px}
+  .mf-home-product-grid .product-card-copy>p{font-size:9.5px;min-height:35px}
+  .mf-home-product-grid .product-card-bottom>strong{font-size:13px}
+  .mf-home-product-grid .product-availability-text{font-size:8.5px}
+  .mf-product-card .mf-add-to-cart-button,
+  .mf-product-card .mf-product-unavailable-action{min-height:43px;padding:0 11px;font-size:10.5px}
+  .mf-product-card .mf-add-to-cart-icon{width:22px;height:22px;font-size:17px}
+  .mf-product-card .mf-add-to-cart-variant{font-size:8px}
+  .mf-home-combo-copy p,.mf-home-story-copy p{font-size:11px}
+  .mf-home-value-item strong{font-size:11px}
+  .mf-home-value-item small{font-size:9.5px}
+  .mf-home-newsletter p{font-size:10.5px}
+  .mf-home-newsletter-form input{font-size:12px}
+  .mf-home-newsletter-form button{font-size:9.5px}
+}
