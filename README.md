@@ -136,3 +136,13 @@ Set the document root to `public_html/`. Keep `.env`, `app/`, `bin/`, `database/
 ## Launch limitations
 
 Generic placeholder artwork and draft content must be replaced/reviewed before launch. Newsletter addresses are stored as unconfirmed interest. Contact enquiry delivery depends on the hosting provider's PHP mail configuration. Do not publish unverified licence, tax, food, ingredient, health or product claims. Complete staging database and browser-based testing before production use.
+
+## Product image mapping
+
+The submitted MohanaFresh product image manifest and safe importer are available:
+
+- Mapping manifest: `database/imports/mohanafresh-product-image-map.csv` (47 product-name rows, 45 unique image files).
+- Import command: `scripts/import_product_images.php` (dry-run by default; requires `--apply` to write).
+- Guide: `docs/product-image-import.md`.
+
+The importer maps images to existing product records by normalized product name. It does not create products or change prices, stock or categories.
