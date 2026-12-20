@@ -104,6 +104,29 @@
       });
     });
 
+    // Gentle pointer parallax gives the hero depth on desktop without shifting its content.
+    const stageVisual = document.querySelector('.mf-stage-visual');
+    const stageMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (stageVisual && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !(stageMotionQuery && stageMotionQuery.matches)) {
+      let stageFrame = 0;
+      stageVisual.addEventListener('pointermove', event => {
+        if (stageFrame) window.cancelAnimationFrame(stageFrame);
+        stageFrame = window.requestAnimationFrame(() => {
+          const bounds = stageVisual.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - .5;
+          const y = (event.clientY - bounds.top) / bounds.height - .5;
+          stageVisual.style.setProperty('--mf-pointer-x', (x * 13).toFixed(1) + 'px');
+          stageVisual.style.setProperty('--mf-pointer-y', (y * 10).toFixed(1) + 'px');
+        });
+      });
+      stageVisual.addEventListener('pointerleave', () => {
+        if (stageFrame) window.cancelAnimationFrame(stageFrame);
+        stageVisual.style.setProperty('--mf-pointer-x', '0px');
+        stageVisual.style.setProperty('--mf-pointer-y', '0px');
+      });
+    }
+
     // Product spotlight carousel: auto-rotate, pause on interaction and respect reduced motion.
     const heroCarousel = document.querySelector('[data-mf-hero]');
     if (heroCarousel) {
