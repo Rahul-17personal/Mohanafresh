@@ -586,7 +586,10 @@ try {
             if (!$sameName && (int) $existing['is_active'] === 1) {
                 throw new RuntimeException("Active product slug conflict: {$product['slug']} belongs to {$existing['name']}.");
             }
-            $productUpdate->execute($params + ['id' => (int) $existing['id']]);
+            // The UPDATE statement does not contain :slug, so exclude it from the bindings.
+            $productUpdateParams = $params;
+            unset($productUpdateParams['slug']);
+            $productUpdate->execute($productUpdateParams + ['id' => (int) $existing['id']]);
             $productId = (int) $existing['id'];
         } else {
             $productInsert->execute($params);
@@ -614,7 +617,10 @@ try {
                 if ((int) $existingVariant['product_id'] !== $productId) {
                     throw new RuntimeException("SKU conflict: {$sku} already belongs to another product.");
                 }
-                $variantUpdate->execute($variantParams + ['id' => (int) $existingVariant['id']]);
+                // The UPDATE statement does not contain :product_id or :sku, so exclude both.
+                $variantUpdateParams = $variantParams;
+                unset($variantUpdateParams['product_id'], $variantUpdateParams['sku']);
+                $variantUpdate->execute($variantUpdateParams + ['id' => (int) $existingVariant['id']]);
             } else {
                 $variantInsert->execute($variantParams);
             }
