@@ -41,6 +41,8 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-kinetic.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-refined.css?v=4')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-showcase.css?v=1')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=6')) ?>" defer></script>
 </head>
@@ -91,6 +93,7 @@ function public_header(string $title, string $description = '', string $canonica
       <?php endforeach; ?>
       <a href="<?= e(site_url('about-us')) ?>">Our story</a>
       <a href="<?= e(site_url('contact-us')) ?>">Contact</a>
+      <a href="<?= e(site_url('blogs/')) ?>">Journal</a>
     </div>
   </nav>
   <?php endif; ?>
@@ -116,8 +119,8 @@ function public_footer(): void
 <footer class="site-footer mf-footer">
   <div class="container footer-grid">
     <div class="footer-brand-col"><a class="footer-brand" href="<?= e(site_url('/')) ?>"><span class="brand-symbol">M</span><strong><?= e($brand) ?></strong></a><p><?= e($tagline) ?></p><div class="social-links"><?php if ($instagram !== ''): ?><a href="<?= e($instagram) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><?php endif; ?><?php if ($facebook !== ''): ?><a href="<?= e($facebook) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><?php endif; ?><?php if ($youtube !== ''): ?><a href="<?= e($youtube) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><?php endif; ?></div></div>
-    <div><h4>Explore</h4><a href="<?= e(site_url('products/')) ?>">All products</a><a href="<?= e(site_url('about-us')) ?>">Our story</a><a href="<?= e(site_url('contact-us')) ?>">Contact us</a><a href="<?= e(site_url('faq')) ?>">FAQs</a></div>
-    <div><h4>Information</h4><a href="<?= e(site_url('privacy-policy')) ?>">Privacy policy</a><a href="<?= e(site_url('terms-and-conditions')) ?>">Terms & conditions</a><a href="<?= e(site_url('shipping-policy')) ?>">Shipping policy</a><a href="<?= e(site_url('returns-refunds')) ?>">Returns & refunds</a></div>
+    <div><h4>Explore</h4><a href="<?= e(site_url('products/')) ?>">All products</a><a href="<?= e(site_url('blogs/')) ?>">Journal & recipes</a><a href="<?= e(site_url('about-us')) ?>">Our story</a><a href="<?= e(site_url('contact-us')) ?>">Contact us</a><a href="<?= e(site_url('faq')) ?>">FAQs</a><a href="<?= e(site_url('sitemap.php')) ?>">Sitemap</a></div>
+    <div><h4>Information</h4><a href="<?= e(site_url('privacy-policy.php')) ?>">Privacy policy</a><a href="<?= e(site_url('cancellation-policy.php')) ?>">Cancellation policy</a><a href="<?= e(site_url('shipping-policy.php')) ?>">Shipping policy</a><a href="<?= e(site_url('refund-policy.php')) ?>">Refunds & returns</a><a href="<?= e(site_url('terms-of-service.php')) ?>">Terms of service</a></div>
     <div><h4>Get in touch</h4><?php if ($email !== ''): ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a><?php endif; ?><?php if ($phone1 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone1) ?? '') ?>"><?= e($phone1) ?></a><?php endif; ?><?php if ($phone2 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone2) ?? '') ?>"><?= e($phone2) ?></a><?php endif; ?><?php if ($email === '' && $phone1 === '' && $phone2 === ''): ?><span class="footer-muted">Contact details will be added soon.</span><?php endif; ?><?php if ($fssai !== ''): ?><span class="footer-license">FSSAI Lic. No. <?= e($fssai) ?></span><?php endif; ?></div>
   </div>
   <div class="container footer-bottom"><span>© <?= date('Y') ?> <?= e($brand) ?>. All rights reserved.</span><span>Thoughtful essentials for everyday living.</span></div>
