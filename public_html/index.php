@@ -5,8 +5,7 @@ require_once dirname(__DIR__) . '/app/storefront.php';
 require_once dirname(__DIR__) . '/app/storefront_view.php';
 
 $categories = public_categories(10);
-$featuredProducts = public_product_card_data(12, true);
-$products = $featuredProducts ?: public_product_card_data(12, false);
+$products = public_product_card_data(8, false);
 $heroProducts = array_slice($products, 0, 4);
 
 $comboCategory = null;
