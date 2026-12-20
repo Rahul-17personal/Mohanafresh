@@ -233,7 +233,7 @@ function render_product_card(array $product): void
             <input type="hidden" name="variant_id" value="<?= $quickAddVariantId ?>">
             <input type="hidden" name="quantity" value="1">
             <button class="product-card-action mf-add-to-cart-button" type="submit" name="add_to_cart" value="1" aria-label="Add <?= e($productName) ?> (<?= e($quickAddVariantName !== '' ? $quickAddVariantName : 'selected pack') ?>) to cart">
-              <span>Add to cart</span><span class="mf-add-to-cart-icon" aria-hidden="true">+</span>
+              <span>Add to Cart</span><span class="mf-add-to-cart-icon" aria-hidden="true">+</span>
             </button>
             <?php if ($quickAddVariantName !== ''): ?><small class="mf-add-to-cart-variant">Quick add: <?= e($quickAddVariantName) ?></small><?php endif; ?>
           </form>
