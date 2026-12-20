@@ -43,7 +43,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-showcase.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
-  <link rel="stylesheet" href="<?= e(site_asset('css/brand-logo.css?v=2')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/brand-logo.css?v=3')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=6')) ?>" defer></script>
 </head>
@@ -55,7 +55,7 @@ function public_header(string $title, string $description = '', string $canonica
 <header class="site-header mf-site-header qc-site-header" data-mf-header>
   <div class="container qc-header-main">
     <a class="brand qc-brand mf-brand-lockup" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home">
-      <img class="mf-brand-logo-image" src="<?= e(site_asset('images/brand/mohanafresh-logo.webp')) ?>" alt="MohanaFresh" width="164" height="122">
+      <img class="mf-brand-logo-image" src="<?= e(site_asset('images/brand/mohanafresh-logo.webp')) ?>" alt="MohanaFresh" width="114" height="84">
     </a>
     <div class="qc-delivery-prompt">
       <span class="qc-delivery-icon" aria-hidden="true">⌖</span>
