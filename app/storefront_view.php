@@ -34,10 +34,13 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/home-experience.css?v=2')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/account.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/quick-commerce.css?v=2')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/storefront-polish.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=2')) ?>" defer></script>
 </head>
 <body>
+<a class="mf-skip-link" href="#main-content">Skip to main content</a>
+<div class="mf-scroll-progress" data-scroll-progress aria-hidden="true"><span></span></div>
 <?php if ($announcementActive && $announcement !== ''): ?><div class="announcement-bar"><?= e($announcement) ?></div><?php endif; ?>
 <div class="mf-topline"><div class="container"><span>MOHANAFRESH · EVERYDAY PANTRY FAVOURITES</span><span>DISCOVER THE RANGE <b>↗</b></span></div></div>
 <header class="site-header mf-site-header qc-site-header" data-mf-header>
@@ -74,7 +77,7 @@ function public_header(string $title, string $description = '', string $canonica
   </nav>
   <?php endif; ?>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
     <?php
 }
 
@@ -101,6 +104,13 @@ function public_footer(): void
   </div>
   <div class="container footer-bottom"><span>© <?= date('Y') ?> <?= e($brand) ?>. All rights reserved.</span><span>Thoughtful essentials for everyday living.</span></div>
 </footer>
+<nav class="mf-mobile-dock" aria-label="Mobile shopping navigation">
+  <a href="<?= e(site_url('/')) ?>"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a href="<?= e(site_url('products/')) ?>"><span aria-hidden="true">▦</span><small>Shop</small></a>
+  <button type="button" data-open-saved aria-label="Open saved favourites"><span aria-hidden="true">♡</span><small>Saved</small><b data-saved-count>0</b></button>
+  <a href="<?= e(site_url('account/')) ?>"><span aria-hidden="true">♙</span><small>Account</small></a>
+  <a href="<?= e(site_url('cart.php')) ?>"><span aria-hidden="true">▢</span><small>Bag</small><b class="mf-dock-cart-count"><?= cart_count() ?></b></a>
+</nav>
 <dialog class="mf-dialog mf-quickview-dialog" data-quickview-dialog aria-labelledby="mf-quickview-title"><button class="mf-dialog-close" type="button" data-dialog-close aria-label="Close quick view">×</button><div class="mf-quickview-layout"><div class="mf-quickview-image"><img src="" alt="" data-quickview-image></div><div class="mf-quickview-copy"><span class="mf-section-kicker" data-quickview-category></span><h2 id="mf-quickview-title" data-quickview-title></h2><p data-quickview-description></p><div class="mf-quickview-price" data-quickview-price></div><span class="mf-quickview-stock" data-quickview-stock></span><a class="mf-button mf-button-dark" href="#" data-quickview-link>View product details <span>↗</span></a></div></div></dialog>
 <dialog class="mf-dialog mf-saved-dialog" data-saved-dialog aria-labelledby="mf-saved-title"><div class="mf-saved-header"><div><span class="mf-section-kicker">YOUR PERSONAL SHORTLIST</span><h2 id="mf-saved-title">Saved favourites</h2></div><button class="mf-dialog-close" type="button" data-dialog-close aria-label="Close saved favourites">×</button></div><div class="mf-saved-list" data-saved-list></div><p class="mf-saved-empty" data-saved-empty>You haven’t saved any products yet. Tap the heart on a product to keep it here.</p></dialog>
 <div class="mf-toast" role="status" aria-live="polite" data-mf-toast></div>
