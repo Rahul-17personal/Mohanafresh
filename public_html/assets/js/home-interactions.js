@@ -55,7 +55,7 @@
     const savedDialog = document.querySelector('[data-saved-dialog]');
     const savedList = document.querySelector('[data-saved-list]');
     const savedEmpty = document.querySelector('[data-saved-empty]');
-    const savedCount = document.querySelector('[data-saved-count]');
+    const savedCounts = document.querySelectorAll('[data-saved-count]');
     const storageKey = 'mohanafresh_saved_products_v1';
     const readSaved = () => {
       try {
@@ -69,7 +69,7 @@
       renderSaved();
     };
     const renderSaved = () => {
-      if (savedCount) savedCount.textContent = String(savedItems.length);
+      savedCounts.forEach(counter => { counter.textContent = String(savedItems.length); });
       document.querySelectorAll('[data-wishlist-toggle]').forEach(button => {
         const active = savedItems.some(item => item.slug === button.dataset.slug);
         button.classList.toggle('is-saved', active);
