@@ -365,7 +365,7 @@ function mohanafresh_blog_posts(): array
             'read_time' => '3 min read',
             'sections' => [
                 ['title' => 'Check before you buy', 'paragraphs' => ['Take a quick look at the oils, spices and staples you already have. Check seals, storage conditions and date markings before deciding what needs replacing.', 'Make a short list based on the meals you expect to cook over the next couple of weeks.']],
-                ['title' => 'Restock by use, not by trend', 'paragraphs' => ['Prioritise everyday essentials first, then add ingredients for planned recipes. Choose pack sizes that match your household's usage and storage capacity.', 'Combo packs can be convenient when the included products are things you genuinely use. Check the contents and pack sizes before buying.']],
+                ['title' => 'Restock by use, not by trend', 'paragraphs' => ['Prioritise everyday essentials first, then add ingredients for planned recipes. Choose pack sizes that match your household\'s usage and storage capacity.', 'Combo packs can be convenient when the included products are things you genuinely use. Check the contents and pack sizes before buying.']],
                 ['title' => 'Store the new purchases well', 'paragraphs' => ['Keep oils and dry goods sealed, dry and away from heat or direct light. Label containers when transferring products and use older stock first.']]
             ]
         ],
