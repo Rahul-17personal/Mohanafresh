@@ -118,6 +118,14 @@ The current storefront adds the following public pages:
 
 The journal content is maintained in `app/blog_content.php`. The legal policy copy is maintained in `app/legal_pages.php`. Contact email and phone details are read from public website settings at render time.
 
+Before publishing these pages on a live store, apply the additive settings migration once:
+
+```sql
+database/migrations/20261220_legal_contact_settings.sql
+```
+
+It creates public website-setting keys for the legal entity name, registered business address and grievance-officer name, email and phone. It does not change table structure or existing setting values. Apply it through phpMyAdmin or your MySQL client, then populate the fields with verified business details.
+
 Before publishing these pages on a live store, add and verify the operating legal entity name, registered/principal business address, customer-support contact details and designated grievance contact. Have the final policies reviewed for the actual order, payment, shipping and refund operations that are enabled. Do not publish any support email, phone number, address, tax or licence detail until it has been verified.
 
 The local PowerShell storefront deployment script copies the policy pages, sitemap, journal pages, shared content files and their stylesheets. It backs up replaced application files and does not alter `.env`, the database or product uploads.
