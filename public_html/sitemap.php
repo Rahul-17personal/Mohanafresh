@@ -46,5 +46,4 @@ public_header('Sitemap | MohanaFresh', 'Find MohanaFresh pages, product collecti
     </ul></section>
   </div>
 </div>
-<link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
 <?php public_footer(); ?>
