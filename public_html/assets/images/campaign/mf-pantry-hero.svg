@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" role="img" aria-label="Illustration of pantry ingredients and fresh produce">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17472f"/><stop offset=".58" stop-color="#287c4a"/><stop offset="1" stop-color="#8dbd57"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e9f5a7" stop-opacity=".95"/><stop offset="1" stop-color="#e9f5a7" stop-opacity="0"/></radialGradient>
+ <linearGradient id="oil" x1="0" x2="1"><stop stop-color="#d9a72a"/><stop offset=".5" stop-color="#ffd85c"/><stop offset="1" stop-color="#b57c14"/></linearGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#dceadd" stop-opacity=".32"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1440" height="500" fill="url(#bg)"/>
+<circle cx="1030" cy="235" r="370" fill="url(#glow)" opacity=".52"/>
+<path d="M0 416Q280 360 520 435T980 408T1440 420V500H0Z" fill="#143c2a" opacity=".23"/>
+<g opacity=".24" fill="none" stroke="#e9f5d5" stroke-width="2"><circle cx="1085" cy="245" r="210"/><circle cx="1085" cy="245" r="245"/><circle cx="1085" cy="245" r="280"/></g>
+<ellipse cx="1090" cy="420" rx="265" ry="34" fill="#082e20" opacity=".28" filter="url(#shadow)"/>
+<!-- oil bottle -->
+<g transform="translate(1005 84)">
+ <rect x="75" y="2" width="62" height="42" rx="8" fill="#1d3825"/>
+ <rect x="83" y="32" width="46" height="45" rx="7" fill="#f6d578"/>
+ <path d="M74 70Q74 55 88 55H124Q138 55 138 70V90Q176 114 176 155V286Q176 326 139 326H74Q36 326 36 286V155Q36 114 74 90Z" fill="url(#oil)" stroke="#825b18" stroke-width="8"/>
+ <path d="M55 128Q58 105 85 105H126Q153 105 157 128V260Q151 288 130 292H83Q59 289 55 260Z" fill="#f5cc52" opacity=".55"/>
+ <rect x="60" y="180" width="92" height="67" rx="5" fill="#fff4d3"/>
+ <text x="106" y="207" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#24422b">MOHANA</text>
+ <text x="106" y="228" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#4e5a3b">MUSTARD OIL</text>
+</g>
+<!-- grain jar -->
+<g transform="translate(1228 225) rotate(7)">
+ <rect x="0" y="15" width="132" height="157" rx="25" fill="url(#glass)" stroke="#f5f7e5" stroke-width="5"/>
+ <rect x="14" y="4" width="104" height="25" rx="8" fill="#bd8e35"/>
+ <path d="M8 102Q65 89 124 103V146Q64 173 8 145Z" fill="#d9c28b"/>
+ <g fill="#f8e6b2"><circle cx="35" cy="121" r="5"/><circle cx="54" cy="135" r="5"/><circle cx="81" cy="118" r="5"/><circle cx="103" cy="137" r="5"/><circle cx="91" cy="151" r="4"/></g>
+</g>
+<!-- spice bowl -->
+<g transform="translate(890 320)">
+ <ellipse cx="75" cy="48" rx="90" ry="30" fill="#e9dec3"/>
+ <path d="M-15 47Q0 123 75 124Q150 122 165 47Z" fill="#f6e7cd" stroke="#d1bc91" stroke-width="5"/>
+ <ellipse cx="75" cy="45" rx="84" ry="25" fill="#a94a2d"/>
+ <g fill="#e8bf58"><circle cx="25" cy="42" r="5"/><circle cx="56" cy="34" r="7"/><circle cx="84" cy="50" r="6"/><circle cx="112" cy="35" r="5"/><circle cx="139" cy="48" r="6"/><circle cx="42" cy="58" r="4"/><circle cx="100" cy="60" r="4"/></g>
+</g>
+<!-- herbs -->
+<g transform="translate(820 65)" fill="#b7d878"><path d="M100 180C-2 91 14 13 45 0C81 54 96 113 100 180Z"/><path d="M111 177C100 56 172 16 205 31C193 94 160 143 111 177Z"/><path d="M96 183C14 153 -7 202 0 231C50 239 81 216 96 183Z"/></g>
+<g transform="translate(1320 85)" fill="#b7d878"><path d="M2 170C-14 78 35 11 67 0C89 72 53 131 2 170Z"/><path d="M9 169C71 68 140 81 153 106C112 158 58 173 9 169Z"/></g>
+<!-- tomatoes -->
+<g transform="translate(1180 354)"><circle cx="0" cy="0" r="39" fill="#d94c35"/><circle cx="77" cy="22" r="30" fill="#e45d37"/><path d="M-5 -32l7 -14 8 14 18 -6 -7 17 12 9 -20 2 -12 15 -7 -16 -17 -2 14 -12 -2 -14Z" fill="#315e36"/></g>
+<g transform="translate(970 388)" fill="#e7bd43"><path d="M0 0Q26 -31 48 -12Q67 3 84 -13Q101 -27 116 -2Q90 25 60 25Q28 25 0 0Z"/></g>
+</svg>
