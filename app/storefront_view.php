@@ -114,6 +114,11 @@ function public_footer(): void
     $instagram = site_setting('social_instagram', '');
     $facebook = site_setting('social_facebook', '');
     $youtube = site_setting('social_youtube', '');
+    $legalEntity = site_setting('legal_entity_name', '');
+    $businessAddress = site_setting('registered_business_address', '');
+    $grievanceName = site_setting('grievance_officer_name', '');
+    $grievanceEmail = site_setting('grievance_officer_email', '');
+    $grievancePhone = site_setting('grievance_officer_phone', '');
     ?>
 </main>
 <footer class="site-footer mf-footer">
@@ -121,7 +126,18 @@ function public_footer(): void
     <div class="footer-brand-col"><a class="footer-brand" href="<?= e(site_url('/')) ?>"><span class="brand-symbol">M</span><strong><?= e($brand) ?></strong></a><p><?= e($tagline) ?></p><div class="social-links"><?php if ($instagram !== ''): ?><a href="<?= e($instagram) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><?php endif; ?><?php if ($facebook !== ''): ?><a href="<?= e($facebook) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><?php endif; ?><?php if ($youtube !== ''): ?><a href="<?= e($youtube) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><?php endif; ?></div></div>
     <div><h4>Explore</h4><a href="<?= e(site_url('products/')) ?>">All products</a><a href="<?= e(site_url('blogs/')) ?>">Journal & recipes</a><a href="<?= e(site_url('about-us')) ?>">Our story</a><a href="<?= e(site_url('contact-us')) ?>">Contact us</a><a href="<?= e(site_url('faq')) ?>">FAQs</a><a href="<?= e(site_url('sitemap.php')) ?>">Sitemap</a></div>
     <div><h4>Information</h4><a href="<?= e(site_url('privacy-policy.php')) ?>">Privacy policy</a><a href="<?= e(site_url('cancellation-policy.php')) ?>">Cancellation policy</a><a href="<?= e(site_url('shipping-policy.php')) ?>">Shipping policy</a><a href="<?= e(site_url('refund-policy.php')) ?>">Refunds & returns</a><a href="<?= e(site_url('terms-of-service.php')) ?>">Terms of service</a></div>
-    <div><h4>Get in touch</h4><?php if ($email !== ''): ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a><?php endif; ?><?php if ($phone1 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone1) ?? '') ?>"><?= e($phone1) ?></a><?php endif; ?><?php if ($phone2 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone2) ?? '') ?>"><?= e($phone2) ?></a><?php endif; ?><?php if ($email === '' && $phone1 === '' && $phone2 === ''): ?><span class="footer-muted">Contact details will be added soon.</span><?php endif; ?><?php if ($fssai !== ''): ?><span class="footer-license">FSSAI Lic. No. <?= e($fssai) ?></span><?php endif; ?></div>
+    <div><h4>Get in touch</h4>
+      <?php if ($email !== ''): ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a><?php endif; ?>
+      <?php if ($phone1 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone1) ?? '') ?>"><?= e($phone1) ?></a><?php endif; ?>
+      <?php if ($phone2 !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $phone2) ?? '') ?>"><?= e($phone2) ?></a><?php endif; ?>
+      <?php if ($legalEntity !== ''): ?><span class="footer-legal-detail"><?= e($legalEntity) ?></span><?php endif; ?>
+      <?php if ($businessAddress !== ''): ?><span class="footer-legal-detail"><?= nl2br(e($businessAddress)) ?></span><?php endif; ?>
+      <?php if ($grievanceName !== ''): ?><span class="footer-legal-detail">Grievance Officer: <?= e($grievanceName) ?></span><?php endif; ?>
+      <?php if ($grievanceEmail !== ''): ?><a href="mailto:<?= e($grievanceEmail) ?>">Grievance: <?= e($grievanceEmail) ?></a><?php endif; ?>
+      <?php if ($grievancePhone !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $grievancePhone) ?? '') ?>">Grievance: <?= e($grievancePhone) ?></a><?php endif; ?>
+      <?php if ($email === '' && $phone1 === '' && $phone2 === '' && $legalEntity === '' && $grievanceEmail === '' && $grievancePhone === ''): ?><span class="footer-muted">Contact details will be added soon.</span><?php endif; ?>
+      <?php if ($fssai !== ''): ?><span class="footer-license">FSSAI Lic. No. <?= e($fssai) ?></span><?php endif; ?>
+    </div>
   </div>
   <div class="container footer-bottom"><span>© <?= date('Y') ?> <?= e($brand) ?>. All rights reserved.</span><span>Thoughtful essentials for everyday living.</span></div>
 </footer>
