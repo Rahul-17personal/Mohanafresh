@@ -18,14 +18,27 @@ if (-not (Test-Path -LiteralPath $PhpPath -PathType Leaf)) {
 $Files = @(
     @{ Path = "app\storefront.php"; IsPhp = $true },
     @{ Path = "app\storefront_view.php"; IsPhp = $true },
+    @{ Path = "app\legal_pages.php"; IsPhp = $true },
+    @{ Path = "app\blog_content.php"; IsPhp = $true },
     @{ Path = "public_html\index.php"; IsPhp = $true },
+    @{ Path = "public_html\privacy-policy.php"; IsPhp = $true },
+    @{ Path = "public_html\cancellation-policy.php"; IsPhp = $true },
+    @{ Path = "public_html\shipping-policy.php"; IsPhp = $true },
+    @{ Path = "public_html\refund-policy.php"; IsPhp = $true },
+    @{ Path = "public_html\returns-refunds.php"; IsPhp = $true },
+    @{ Path = "public_html\terms-of-service.php"; IsPhp = $true },
+    @{ Path = "public_html\sitemap.php"; IsPhp = $true },
+    @{ Path = "public_html\blogs\index.php"; IsPhp = $true },
+    @{ Path = "public_html\blogs\article.php"; IsPhp = $true },
     @{ Path = "public_html\assets\js\home-interactions.js"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-polish.css"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-premium.css"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-impact.css"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-kinetic.css"; IsPhp = $false },
     @{ Path = "public_html\assets\css\storefront-refined.css"; IsPhp = $false },
-    @{ Path = "public_html\assets\css\storefront-showcase.css"; IsPhp = $false }
+    @{ Path = "public_html\assets\css\storefront-showcase.css"; IsPhp = $false },
+    @{ Path = "public_html\assets\css\legal-content.css"; IsPhp = $false },
+    @{ Path = "public_html\assets\css\blogs.css"; IsPhp = $false }
 )
 
 # Validate all source files and PHP syntax before touching the local application.
@@ -70,7 +83,7 @@ try {
     }
 
     # Check the PHP files in their final destination.
-    foreach ($RelativePath in @("app\storefront.php", "app\storefront_view.php", "public_html\index.php")) {
+    foreach ($RelativePath in @("app\storefront.php", "app\storefront_view.php", "app\legal_pages.php", "app\blog_content.php", "public_html\index.php", "public_html\privacy-policy.php", "public_html\cancellation-policy.php", "public_html\shipping-policy.php", "public_html\refund-policy.php", "public_html\returns-refunds.php", "public_html\terms-of-service.php", "public_html\sitemap.php", "public_html\blogs\index.php", "public_html\blogs\article.php")) {
         $DestinationPath = Join-Path $LocalAppPath $RelativePath
         Write-Host "Verifying local PHP syntax: $RelativePath" -ForegroundColor Cyan
         & $PhpPath -l $DestinationPath
