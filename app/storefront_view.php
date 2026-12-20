@@ -14,6 +14,7 @@ function public_header(string $title, string $description = '', string $canonica
     $announcement = site_setting('announcement_bar_text', '');
     $announcementActive = site_setting('announcement_bar_active', '0') === '1';
     $headerCategories = public_categories(5);
+    $searchSuggestions = public_product_card_data(16, false);
     ?>
 <!doctype html>
 <html lang="en">
@@ -36,6 +37,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/quick-commerce.css?v=2')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-polish.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-premium.css?v=1')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/storefront-impact.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=3')) ?>" defer></script>
 </head>
@@ -54,10 +56,22 @@ function public_header(string $title, string $description = '', string $canonica
       <span class="qc-delivery-icon" aria-hidden="true">⌖</span>
       <span><small>SHOPPING AT MOHANAFRESH</small><strong>Explore everyday essentials</strong></span>
     </div>
-    <form class="header-search qc-header-search" action="<?= e(site_url('products/')) ?>" method="get" role="search">
+    <form class="header-search qc-header-search" action="<?= e(site_url('products/')) ?>" method="get" role="search" data-mf-live-search>
       <label class="sr-only" for="header-product-search">Search products</label>
-      <span aria-hidden="true">⌕</span><input id="header-product-search" type="search" name="q" placeholder="Search for oils, spices and more…" autocomplete="off">
+      <span aria-hidden="true">⌕</span><input id="header-product-search" type="search" name="q" placeholder="Try haldi, mustard oil, combo packs…" autocomplete="off" data-mf-live-search-input aria-autocomplete="list" aria-controls="mf-live-search-results" aria-expanded="false">
       <button type="submit" aria-label="Search products">Search</button>
+      <div class="mf-live-search-panel" id="mf-live-search-results" data-mf-live-search-panel role="listbox" aria-label="Product suggestions" hidden>
+        <div class="mf-live-search-heading">POPULAR IN THE PANTRY</div>
+        <?php foreach ($searchSuggestions as $suggestion): ?>
+          <a class="mf-live-search-item" role="option" href="<?= e(site_url('products/' . rawurlencode((string) $suggestion['slug']))) ?>" data-mf-search-item data-search-text="<?= e(mb_strtolower((string) $suggestion['name'] . ' ' . (string) ($suggestion['category_name'] ?? ''))) ?>">
+            <img src="<?= e(public_product_image($suggestion)) ?>" alt="" loading="lazy">
+            <span><strong><?= e((string) $suggestion['name']) ?></strong><small><?= e((string) ($suggestion['category_name'] ?: 'MohanaFresh')) ?></small></span>
+            <b><?= e(display_price($suggestion)) ?></b>
+          </a>
+        <?php endforeach; ?>
+        <div class="mf-live-search-empty" data-mf-search-empty hidden>No matching product in these quick suggestions.</div>
+        <a class="mf-live-search-all" data-mf-search-all href="<?= e(site_url('products/')) ?>">View all products ↗</a>
+      </div>
     </form>
     <div class="qc-header-actions">
       <button class="mf-saved-trigger qc-saved-trigger" type="button" data-open-saved aria-label="Open saved products">♡ <span>Saved</span> <b data-saved-count>0</b></button>
