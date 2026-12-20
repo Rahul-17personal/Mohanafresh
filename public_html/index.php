@@ -83,7 +83,7 @@ public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/
   </div>
 </div>
 
-<section class="mf-home-category-section mf-home-container" aria-labelledby="mf-home-category-title">
+<section class="mf-home-category-section mf-home-container" data-reveal aria-labelledby="mf-home-category-title">
   <div class="mf-home-section-head">
     <div><span class="mf-home-overline">A LITTLE SOMETHING FOR EVERY DISH</span><h2 id="mf-home-category-title">Shop by category</h2><p>Start with what you need. Find the rest along the way.</p></div>
     <a class="mf-home-text-link" href="<?= e(site_url('products/')) ?>">View all products <span>↗</span></a>
@@ -97,7 +97,7 @@ public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/
         }
         $categoryImageUrl = str_starts_with($categoryImage, 'http') ? $categoryImage : site_url(ltrim($categoryImage, '/'));
       ?>
-        <a class="mf-home-category-card" href="<?= e(site_url('products/?category=' . rawurlencode((string) $category['slug']))) ?>">
+        <a class="mf-home-category-card" data-reveal href="<?= e(site_url('products/?category=' . rawurlencode((string) $category['slug']))) ?>">
           <span class="mf-home-category-art"><img src="<?= e($categoryImageUrl) ?>" alt="" loading="lazy" decoding="async"></span>
           <span class="mf-home-category-name"><?= e((string) $category['name']) ?></span>
           <span class="mf-home-category-count"><?= (int) ($category['product_count'] ?? 0) ?> products <b aria-hidden="true">↗</b></span>
@@ -116,15 +116,15 @@ public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/
       <a class="mf-home-text-link" href="<?= e(site_url('products/')) ?>">Browse the catalogue <span>↗</span></a>
     </div>
     <div class="mf-home-budget-grid">
-      <a class="mf-home-budget-card mf-budget-a" href="<?= e(site_url('products/?max=100')) ?>"><small>SMALL EVERYDAY PICKS</small><strong>Under ₹100</strong><span>Explore little essentials <b>↗</b></span></a>
-      <a class="mf-home-budget-card mf-budget-b" href="<?= e(site_url('products/?min=100&max=250')) ?>"><small>PANTRY FAVOURITES</small><strong>₹100 – ₹250</strong><span>Find your daily picks <b>↗</b></span></a>
-      <a class="mf-home-budget-card mf-budget-c" href="<?= e(site_url('products/?min=250&max=500')) ?>"><small>STOCK-UP SELECTION</small><strong>₹250 – ₹500</strong><span>Explore more options <b>↗</b></span></a>
-      <a class="mf-home-budget-card mf-budget-d" href="<?= e(site_url('products/?min=500')) ?>"><small>VALUE-SIZE PICKS</small><strong>₹500+</strong><span>Shop the range <b>↗</b></span></a>
+      <a class="mf-home-budget-card mf-budget-a" data-reveal href="<?= e(site_url('products/?max=100')) ?>"><small>SMALL EVERYDAY PICKS</small><strong>Under ₹100</strong><span>Explore little essentials <b>↗</b></span></a>
+      <a class="mf-home-budget-card mf-budget-b" data-reveal href="<?= e(site_url('products/?min=100&max=250')) ?>"><small>PANTRY FAVOURITES</small><strong>₹100 – ₹250</strong><span>Find your daily picks <b>↗</b></span></a>
+      <a class="mf-home-budget-card mf-budget-c" data-reveal href="<?= e(site_url('products/?min=250&max=500')) ?>"><small>STOCK-UP SELECTION</small><strong>₹250 – ₹500</strong><span>Explore more options <b>↗</b></span></a>
+      <a class="mf-home-budget-card mf-budget-d" data-reveal href="<?= e(site_url('products/?min=500')) ?>"><small>VALUE-SIZE PICKS</small><strong>₹500+</strong><span>Shop the range <b>↗</b></span></a>
     </div>
   </div>
 </section>
 
-<section class="mf-home-products mf-home-container" aria-labelledby="mf-home-products-title">
+<section class="mf-home-products mf-home-container" data-reveal aria-labelledby="mf-home-products-title">
   <div class="mf-home-section-head">
     <div><span class="mf-home-overline">EXPLORE THE MOHANAFRESH RANGE</span><h2 id="mf-home-products-title">Pantry favourites</h2><p>Discover products for everyday meals and special recipes.</p></div>
     <a class="mf-home-text-link" href="<?= e(site_url('products/')) ?>">Shop all products <span>↗</span></a>
@@ -161,7 +161,7 @@ public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/
   <div class="mf-home-value-item"><span>♡</span><div><strong>Save for later</strong><small>Keep your favourite products close.</small></div></div>
 </section>
 
-<section class="mf-home-story mf-home-container">
+<section class="mf-home-story mf-home-container" data-reveal>
   <div class="mf-home-story-mark" aria-hidden="true"><span>M</span><i></i><b></b></div>
   <div class="mf-home-story-copy"><span class="mf-home-overline">WELCOME TO MOHANAFRESH</span><h2>Your kitchen has a story. Let’s stock it well.</h2><p>Explore oils, spices, staples and thoughtfully put-together combinations for your everyday pantry.</p><a class="mf-home-text-link" href="<?= e(site_url('about-us')) ?>">Get to know us <span>↗</span></a></div>
 </section>
