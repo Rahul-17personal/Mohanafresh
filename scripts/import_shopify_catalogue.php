@@ -272,7 +272,7 @@ foreach ($rawProducts as $row) {
                 'image_alt' => '',
             ];
         }
-        foreach (['Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published', 'Status', 'SEO Title', 'SEO Description'] as $field) {
+        foreach (['Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published', 'Status', 'SEO Title', 'SEO Description', 'Allergen information (product.metafields.shopify.allergen-information)'] as $field) {
             if (trim($row[$field] ?? '') !== '') {
                 $products[$currentHandle][$field] = trim($row[$field]);
             }
@@ -340,6 +340,8 @@ foreach ($products as $handle => $product) {
     }
 
     $variantPlans = [];
+    $productHsnCode = '';
+    $productCountryOfOrigin = '';
     foreach ($product['variants'] as $variantRow) {
         $variantPrice = mf_number((string) ($variantRow['Variant Price'] ?? ''));
         if ($variantPrice === null || $variantPrice < 0) {
@@ -355,6 +357,13 @@ foreach ($products as $handle => $product) {
         $key = mf_variant_key($handle, $variantRow);
         $inventory = $inventoryByVariant[$key] ?? null;
         if (is_array($inventory)) {
+            if ($productHsnCode === '' && trim((string) ($inventory['HS Code'] ?? '')) !== '') {
+                $productHsnCode = trim((string) $inventory['HS Code']);
+            }
+            if ($productCountryOfOrigin === '' && trim((string) ($inventory['COO'] ?? '')) !== '') {
+                $coo = strtoupper(trim((string) $inventory['COO']));
+                $productCountryOfOrigin = $coo === 'IN' ? 'India' : $coo;
+            }
             $available = mf_number((string) ($inventory['Available (not editable)'] ?? ''));
             $stock = $available !== null ? (int) max(0, $available) : 0;
             $matchedInventory++;
@@ -381,7 +390,7 @@ foreach ($products as $handle => $product) {
             'mrp' => number_format($mrp, 2, '.', ''),
             'regular_price' => number_format($variantPrice, 2, '.', ''),
             'stock' => $stock,
-            'is_active' => 1,
+            'is_active' => $isActive ? 1 : 0,
         ];
         $totalVariants++;
     }
@@ -413,7 +422,8 @@ foreach ($products as $handle => $product) {
         'meta_description' => trim((string) ($product['SEO Description'] ?? '')) ?: null,
         'meta_keywords' => trim((string) ($product['Tags'] ?? '')) ?: null,
         'allergens' => trim((string) ($product['Allergen information (product.metafields.shopify.allergen-information)'] ?? '')) ?: null,
-        'country_of_origin' => null,
+        'country_of_origin' => $productCountryOfOrigin !== '' ? $productCountryOfOrigin : null,
+        'hsn_code' => $productHsnCode !== '' ? $productHsnCode : null,
         'image_filename' => $imageFilename,
         'image_url' => $imageUrl,
         'image_alt' => trim((string) ($mapping['alt_text'] ?? $product['image_alt'] ?? $title)),
@@ -524,14 +534,14 @@ try {
 
     $productFind = $pdo->prepare('SELECT id, name, is_active FROM products WHERE slug = :slug LIMIT 1');
     $productInsert = $pdo->prepare('INSERT INTO products
-        (category_id, name, slug, short_description, description, allergens, availability_status,
+        (category_id, name, slug, short_description, description, allergens, hsn_code, availability_status,
          country_of_origin, is_active, is_featured, meta_title, meta_description, meta_keywords)
         VALUES
-        (:category_id, :name, :slug, :short_description, :description, :allergens, :availability_status,
+        (:category_id, :name, :slug, :short_description, :description, :allergens, :hsn_code, :availability_status,
          :country_of_origin, :is_active, 0, :meta_title, :meta_description, :meta_keywords)');
     $productUpdate = $pdo->prepare('UPDATE products SET
         category_id = :category_id, name = :name, short_description = :short_description,
-        description = :description, allergens = :allergens, availability_status = :availability_status,
+        description = :description, allergens = :allergens, hsn_code = :hsn_code, availability_status = :availability_status,
         country_of_origin = :country_of_origin, is_active = :is_active,
         meta_title = :meta_title, meta_description = :meta_description, meta_keywords = :meta_keywords
         WHERE id = :id');
@@ -560,6 +570,7 @@ try {
             'short_description' => $product['short_description'] ?: null,
             'description' => $product['description'] ?: null,
             'allergens' => $product['allergens'],
+            'hsn_code' => $product['hsn_code'],
             'availability_status' => $product['availability'],
             'country_of_origin' => $product['country_of_origin'],
             'is_active' => $product['is_active'],
