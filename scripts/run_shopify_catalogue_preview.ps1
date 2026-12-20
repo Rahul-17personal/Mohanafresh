@@ -32,13 +32,13 @@ $inventoryCsv = Select-CsvFile 'Select Shopify Inventory Export CSV'
 
 Write-Host ''
 Write-Host 'Running read-only preview with XAMPP PHP...' -ForegroundColor Cyan
-$args = @(
+$phpArgs = @(
     $importer,
     "--project-root=$projectRoot",
     "--products=$productsCsv",
     "--inventory=$inventoryCsv"
 )
-& $phpExe @args
+& $phpExe @phpArgs
 
 $exitCode = $LASTEXITCODE
 if ($exitCode -ne 0) {
