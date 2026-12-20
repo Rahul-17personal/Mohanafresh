@@ -1,0 +1,92 @@
+/* MohanaFresh policy centre and HTML sitemap */
+body:has(.mf-legal-page),body:has(.mf-sitemap-page){background:#fffdf8;color:#26382d}
+.mf-legal-page,.mf-sitemap-page{padding-bottom:70px}
+.mf-legal-hero,.mf-sitemap-hero{
+  padding:58px 0 52px;background:linear-gradient(115deg,#f5f1e4,#edf1e7);
+  border-bottom:1px solid #e9e8df
+}
+.mf-legal-hero .container,.mf-sitemap-hero .container{max-width:1120px}
+.mf-legal-eyebrow{display:inline-block;color:#7a866f;font-size:9px;font-weight:850;letter-spacing:1.5px}
+.mf-legal-hero h1,.mf-sitemap-hero h1{
+  margin:12px 0 12px;color:#24412e;font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(36px,4.2vw,54px);font-weight:600;line-height:1.08;letter-spacing:-.7px
+}
+.mf-legal-hero p,.mf-sitemap-hero p{max-width:770px;margin:0;color:#6e7d70;font-size:15px;line-height:1.8}
+.mf-legal-hero small{display:block;margin-top:18px;color:#8a9287;font-size:10px}
+.mf-legal-layout{
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:52px;
+  max-width:1120px;padding-top:48px;align-items:start
+}
+.mf-legal-toc{
+  position:sticky;top:24px;display:flex;flex-direction:column;gap:4px;
+  padding:16px 13px;border:1px solid #e9e9df;border-radius:10px;background:#fafaf5
+}
+.mf-legal-toc strong{margin:0 0 9px;padding:0 7px;color:#90978c;font-size:8px;letter-spacing:1.2px}
+.mf-legal-toc a{
+  padding:9px 8px;border-radius:6px;color:#536456;text-decoration:none;
+  font-size:11px;font-weight:650;line-height:1.35
+}
+.mf-legal-toc a:hover{background:#edf1e8;color:#234b34}
+.mf-legal-content{min-width:0;max-width:790px}
+.mf-legal-content>section{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid #ecebe4}
+.mf-legal-content>section:last-child{border-bottom:0}
+.mf-legal-content h2{
+  margin:0 0 12px;color:#294330;font-family:"Playfair Display",Georgia,serif;
+  font-size:22px;font-weight:600;line-height:1.25
+}
+.mf-legal-content p{margin:0 0 12px;color:#68766a;font-size:14px;line-height:1.85}
+.mf-legal-content p:last-child{margin-bottom:0}
+.mf-legal-content ul{margin:9px 0 14px;padding-left:21px}
+.mf-legal-content li{margin:0 0 8px;padding-left:3px;color:#68766a;font-size:13.5px;line-height:1.75}
+.mf-legal-content strong{color:#354b39;font-weight:750}
+.mf-legal-content a{color:#2b6543;font-weight:700;text-decoration:underline;text-decoration-color:#c5d5c2;text-underline-offset:3px}
+.mf-legal-contact{
+  padding:20px 22px!important;border:1px solid #e3e8dc!important;border-radius:10px;
+  background:#f5f7f0
+}
+.mf-legal-contact h2{font-size:21px}
+.mf-legal-contact-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.mf-legal-contact-links a{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #dfe5d9;
+  border-radius:7px;background:#fff;color:#31563a;font-size:11px;text-decoration:none
+}
+.mf-legal-contact-links a:hover{background:#eaf0e6}
+
+/* Human-readable sitemap */
+.mf-sitemap-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  max-width:1120px;padding-top:40px
+}
+.mf-sitemap-group{
+  padding:22px 23px;border:1px solid #e9e9df;border-radius:11px;background:#fff;
+  box-shadow:0 3px 15px rgba(30,55,38,.035)
+}
+.mf-sitemap-group h2{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 15px;
+  color:#294330;font-family:"Playfair Display",Georgia,serif;font-size:23px;font-weight:600
+}
+.mf-sitemap-group h2 span{color:#92998e;font-family:"DM Sans",Arial,sans-serif;font-size:9px;font-weight:700}
+.mf-sitemap-group ul{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;list-style:none}
+.mf-sitemap-group li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0e9}
+.mf-sitemap-group li:last-child{border-bottom:0}
+.mf-sitemap-group li a{color:#5c6e5e;font-size:12px;line-height:1.45;text-decoration:none}
+.mf-sitemap-group li a:hover{color:#1f5637;text-decoration:underline;text-underline-offset:3px}
+.mf-sitemap-group li small{color:#9aa194;font-size:9px;white-space:nowrap}
+.mf-sitemap-products,.mf-sitemap-blog{grid-column:1/-1}
+.mf-sitemap-products ul,.mf-sitemap-blog ul{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:23px}
+.mf-sitemap-group>p{color:#7c877b;font-size:13px}
+@media(max-width:780px){
+  .mf-legal-hero,.mf-sitemap-hero{padding:38px 0 34px}
+  .mf-legal-hero p,.mf-sitemap-hero p{font-size:13px}
+  .mf-legal-layout{grid-template-columns:1fr;gap:24px;padding-top:25px}
+  .mf-legal-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .mf-legal-toc strong{grid-column:1/-1}
+  .mf-legal-content h2{font-size:19px}
+  .mf-legal-content p,.mf-legal-content li{font-size:12.5px}
+  .mf-sitemap-grid{grid-template-columns:1fr;gap:12px;padding-top:24px}
+  .mf-sitemap-products,.mf-sitemap-blog{grid-column:auto}
+  .mf-sitemap-products ul,.mf-sitemap-blog ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .mf-sitemap-group{padding:16px}
+  .mf-sitemap-group h2{font-size:20px}
+  .mf-sitemap-group li a{font-size:10px}
+}
