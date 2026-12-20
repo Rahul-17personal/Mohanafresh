@@ -33,28 +33,46 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/home-refresh.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/home-experience.css?v=2')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/account.css?v=1')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/quick-commerce.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=2')) ?>" defer></script>
 </head>
 <body>
 <?php if ($announcementActive && $announcement !== ''): ?><div class="announcement-bar"><?= e($announcement) ?></div><?php endif; ?>
 <div class="mf-topline"><div class="container"><span>MOHANAFRESH · EVERYDAY PANTRY FAVOURITES</span><span>DISCOVER THE RANGE <b>↗</b></span></div></div>
-<header class="site-header mf-site-header" data-mf-header>
-  <div class="container header-inner">
-    <a class="brand" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home"><span class="brand-symbol">M</span><span class="brand-name"><strong><?= e($brand) ?></strong><small><?= e($tagline) ?></small></span></a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
-    <nav class="main-nav" data-main-nav aria-label="Main navigation">
-      <a href="<?= e(site_url('/')) ?>">Home</a>
-      <a href="<?= e(site_url('products/')) ?>">Shop all</a>
+<header class="site-header mf-site-header qc-site-header" data-mf-header>
+  <div class="container qc-header-main">
+    <a class="brand qc-brand" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home">
+      <span class="brand-symbol">M</span>
+      <span class="brand-name"><strong><?= e($brand) ?></strong><small><?= e($tagline) ?></small></span>
+    </a>
+    <div class="qc-delivery-prompt">
+      <span class="qc-delivery-icon" aria-hidden="true">⌖</span>
+      <span><small>SHOPPING AT MOHANAFRESH</small><strong>Explore everyday essentials</strong></span>
+    </div>
+    <form class="header-search qc-header-search" action="<?= e(site_url('products/')) ?>" method="get" role="search">
+      <label class="sr-only" for="header-product-search">Search products</label>
+      <span aria-hidden="true">⌕</span><input id="header-product-search" type="search" name="q" placeholder="Search for oils, spices and more…" autocomplete="off">
+      <button type="submit" aria-label="Search products">Search</button>
+    </form>
+    <div class="qc-header-actions">
+      <button class="mf-saved-trigger qc-saved-trigger" type="button" data-open-saved aria-label="Open saved products">♡ <span>Saved</span> <b data-saved-count>0</b></button>
+      <a class="header-account-link qc-account-link" href="<?= e(customer_current() ? site_url('account/') : site_url('account/login.php')) ?>"><?= customer_current() ? 'My account' : 'Sign in' ?></a>
+      <a class="header-cart-link qc-cart-link" href="<?= e(site_url('cart.php')) ?>"><span aria-hidden="true">▢</span> Bag <span class="nav-count"><?= cart_count() ?></span></a>
+    </div>
+  </div>
+  <?php if ($headerCategories): ?>
+  <nav class="category-nav qc-category-nav" aria-label="Shop categories">
+    <div class="container category-nav-inner">
+      <a class="category-nav-all" href="<?= e(site_url('products/')) ?>">All products</a>
+      <?php foreach ($headerCategories as $headerCategory): ?>
+        <a href="<?= e(site_url('products/?category=' . rawurlencode((string) $headerCategory['slug']))) ?>"><?= e($headerCategory['name']) ?></a>
+      <?php endforeach; ?>
       <a href="<?= e(site_url('about-us')) ?>">Our story</a>
       <a href="<?= e(site_url('contact-us')) ?>">Contact</a>
-      <form class="header-search" action="<?= e(site_url('products/')) ?>" method="get" role="search"><label class="sr-only" for="header-product-search">Search products</label><input id="header-product-search" type="search" name="q" placeholder="Search the pantry…" autocomplete="off"><button type="submit" aria-label="Search products">⌕</button></form>
-      <button class="mf-saved-trigger" type="button" data-open-saved aria-label="Open saved products">Saved <span data-saved-count>0</span></button>
-      <a class="header-account-link" href="<?= e(customer_current() ? site_url('account/') : site_url('account/login.php')) ?>"><?= customer_current() ? 'My account' : 'Sign in' ?></a>
-      <a class="header-cart-link" href="<?= e(site_url('cart.php')) ?>">Bag <span class="nav-count"><?= cart_count() ?></span></a>
-    </nav>
-  </div>
-  <?php if ($headerCategories): ?><nav class="category-nav" aria-label="Shop categories"><div class="container category-nav-inner"><a class="category-nav-all" href="<?= e(site_url('products/')) ?>">All products</a><?php foreach ($headerCategories as $headerCategory): ?><a href="<?= e(site_url('products/?category=' . rawurlencode((string) $headerCategory['slug']))) ?>"><?= e($headerCategory['name']) ?></a><?php endforeach; ?></div></nav><?php endif; ?>
+    </div>
+  </nav>
+  <?php endif; ?>
 </header>
 <main>
     <?php
