@@ -90,7 +90,7 @@ public_header('MohanaFresh | Shop everyday pantry essentials', $heroCopy, site_u
     </div>
     <?php if ($products): ?>
       <div class="qc-product-window" data-product-rail="qc-popular">
-        <div class="qc-product-rail"><?php foreach ($products as $product) { render_product_card($product); } ?></div>
+        <div class="qc-product-rail mf-product-rail"><?php foreach ($products as $product) { render_product_card($product); } ?></div>
       </div>
     <?php else: ?>
       <div class="qc-empty-state"><strong>The product shelf is being stocked.</strong><span>Published products will appear here automatically.</span><a href="<?= e(site_url('contact-us')) ?>">Contact MohanaFresh ↗</a></div>
