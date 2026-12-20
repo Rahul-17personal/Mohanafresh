@@ -29,7 +29,7 @@ function public_header(string $title, string $description = '', string $canonica
   <?php if ($ogImage !== ''): ?><meta property="og:image" content="<?= e(str_starts_with($ogImage, 'http') ? $ogImage : site_url(ltrim($ogImage, '/'))) ?>"><?php endif; ?>
   <title><?= e($title) ?> | <?= e($brand) ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(site_asset('css/site.css?v=2')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/home-refresh.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/home-experience.css?v=2')) ?>">
@@ -43,7 +43,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-showcase.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
-  <link rel="stylesheet" href="<?= e(site_asset('css/brand-logo.css?v=4')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/brand-logo.css?v=5')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=6')) ?>" defer></script>
 </head>
