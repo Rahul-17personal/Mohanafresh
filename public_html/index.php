@@ -27,49 +27,53 @@ unset($_SESSION['public_flash']);
 public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/'));
 ?>
 
-<section class="mf-home-hero">
-  <div class="mf-home-hero-inner">
-    <div class="mf-home-hero-copy">
-      <div class="mf-home-kicker"><span></span> THE EVERYDAY PANTRY, REIMAGINED</div>
-      <h1><?= e($heroTitle) ?></h1>
-      <p><?= e($heroCopy) ?></p>
-      <div class="mf-home-hero-actions">
-        <a class="mf-home-primary" href="<?= e(site_url('products/')) ?>">Explore the collection <span aria-hidden="true">↗</span></a>
-        <?php if ($comboCategory): ?><a class="mf-home-secondary" href="<?= e(site_url('products/?category=' . rawurlencode((string) $comboCategory['slug']))) ?>">Discover combo packs</a><?php endif; ?>
+<section class="mf-stage-hero" data-mf-hero aria-roledescription="carousel" aria-label="MohanaFresh featured products">
+  <div class="mf-stage-grain" aria-hidden="true"></div>
+  <div class="mf-stage-glow mf-stage-glow-one" aria-hidden="true"></div>
+  <div class="mf-stage-glow mf-stage-glow-two" aria-hidden="true"></div>
+  <div class="mf-stage-inner">
+    <div class="mf-stage-copy">
+      <div class="mf-stage-kicker"><span class="mf-stage-live-dot"></span> GOOD THINGS ARE GROWING</div>
+      <h1>Everyday food.<br><em>Extraordinary</em><br>little moments.</h1>
+      <p>From the first tadka to the last bite, find pantry favourites that belong in your everyday kitchen.</p>
+      <div class="mf-stage-actions">
+        <a class="mf-stage-cta" href="<?= e(site_url('products/')) ?>">Shop the collection <span aria-hidden="true">↗</span></a>
+        <?php if ($comboCategory): ?><a class="mf-stage-link" href="<?= e(site_url('products/?category=' . rawurlencode((string) $comboCategory['slug']))) ?>">Explore combo packs <span aria-hidden="true">→</span></a><?php endif; ?>
       </div>
-      <div class="mf-home-hero-foot">
-        <span><b>01</b> Everyday essentials</span>
-        <i></i>
-        <span><b>02</b> Pantry favourites</span>
-      </div>
+      <div class="mf-stage-note"><span class="mf-stage-note-mark">✳</span><span><strong>Made for your everyday</strong><small>Explore oils, spices, staples and more.</small></span></div>
     </div>
 
-    <div class="mf-home-hero-visual" aria-label="A selection of MohanaFresh products">
-      <div class="mf-home-visual-orbit mf-orbit-one"></div>
-      <div class="mf-home-visual-orbit mf-orbit-two"></div>
-      <div class="mf-home-visual-stamp"><span>MOHANA</span><strong>FRESH</strong><small>GOOD FOOD STARTS HERE</small></div>
-      <?php if (!empty($heroProducts[0])): $heroProduct = $heroProducts[0]; ?>
-        <a class="mf-hero-product mf-hero-product-main" href="<?= e(site_url('products/' . rawurlencode((string) $heroProduct['slug']))) ?>">
-          <span class="mf-hero-product-image"><img src="<?= e(public_product_image($heroProduct)) ?>" alt="<?= e((string) $heroProduct['name']) ?>" fetchpriority="high"></span>
-          <span class="mf-hero-product-meta"><small><?= e((string) ($heroProduct['category_name'] ?: 'PANTRY FAVOURITE')) ?></small><strong><?= e((string) $heroProduct['name']) ?></strong><b><?= e(display_price($heroProduct)) ?></b></span>
-        </a>
+    <div class="mf-stage-visual">
+      <div class="mf-stage-sun" aria-hidden="true"></div>
+      <div class="mf-stage-ring mf-stage-ring-one" aria-hidden="true"></div>
+      <div class="mf-stage-ring mf-stage-ring-two" aria-hidden="true"></div>
+      <div class="mf-stage-confetti mf-confetti-one" aria-hidden="true">✳</div>
+      <div class="mf-stage-confetti mf-confetti-two" aria-hidden="true">✦</div>
+      <?php if ($heroProducts): ?>
+        <?php foreach ($heroProducts as $index => $heroProduct): ?>
+          <article class="mf-stage-slide<?= $index === 0 ? ' is-active' : '' ?>" data-mf-hero-slide data-slide-index="<?= (int) $index ?>" aria-hidden="<?= $index === 0 ? 'false' : 'true' ?>"<?= $index === 0 ? '' : ' hidden' ?>>
+            <a class="mf-stage-packshot" href="<?= e(site_url('products/' . rawurlencode((string) $heroProduct['slug']))) ?>" tabindex="<?= $index === 0 ? '0' : '-1' ?>">
+              <span class="mf-stage-packshot-top"><small>MOHANAFRESH / PANTRY PICK</small><b><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></b></span>
+              <span class="mf-stage-packshot-image"><img src="<?= e(public_product_image($heroProduct)) ?>" alt="<?= e((string) $heroProduct['name']) ?>"<?= $index === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?>></span>
+              <span class="mf-stage-packshot-bottom"><small><?= e((string) ($heroProduct['category_name'] ?: 'EVERYDAY FAVOURITE')) ?></small><strong><?= e((string) $heroProduct['name']) ?></strong></span>
+            </a>
+            <div class="mf-stage-price-tag"><small>STARTING AT</small><strong><?= e(display_price($heroProduct)) ?></strong><span>Explore product ↗</span></div>
+          </article>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <div class="mf-stage-empty"><span>MF</span><strong>Your pantry edit starts here.</strong><a href="<?= e(site_url('products/')) ?>">Explore products ↗</a></div>
       <?php endif; ?>
-      <?php if (!empty($heroProducts[1])): $heroProduct = $heroProducts[1]; ?>
-        <a class="mf-hero-product mf-hero-product-float mf-hero-product-two" href="<?= e(site_url('products/' . rawurlencode((string) $heroProduct['slug']))) ?>">
-          <img src="<?= e(public_product_image($heroProduct)) ?>" alt="<?= e((string) $heroProduct['name']) ?>" loading="lazy">
-          <span><strong><?= e((string) $heroProduct['name']) ?></strong><small><?= e(display_price($heroProduct)) ?></small></span>
-        </a>
+      <div class="mf-stage-sticker" aria-hidden="true"><span>GOOD</span><strong>FOOD</strong><span>GOOD MOOD</span></div>
+      <?php if (count($heroProducts) > 1): ?>
+        <div class="mf-stage-controls">
+          <div class="mf-stage-slide-count"><strong data-mf-hero-current>01</strong><span>/</span><span><?= str_pad((string) count($heroProducts), 2, '0', STR_PAD_LEFT) ?></span></div>
+          <div class="mf-stage-progress"><span data-mf-hero-progress></span></div>
+          <div class="mf-stage-arrows"><button type="button" data-mf-hero-prev aria-label="Previous featured product">←</button><button type="button" data-mf-hero-next aria-label="Next featured product">→</button></div>
+        </div>
       <?php endif; ?>
-      <?php if (!empty($heroProducts[2])): $heroProduct = $heroProducts[2]; ?>
-        <a class="mf-hero-product mf-hero-product-float mf-hero-product-three" href="<?= e(site_url('products/' . rawurlencode((string) $heroProduct['slug']))) ?>">
-          <img src="<?= e(public_product_image($heroProduct)) ?>" alt="<?= e((string) $heroProduct['name']) ?>" loading="lazy">
-          <span><strong><?= e((string) $heroProduct['name']) ?></strong><small><?= e(display_price($heroProduct)) ?></small></span>
-        </a>
-      <?php endif; ?>
-      <div class="mf-hero-roundel"><span>YOUR</span><strong>PANTRY</strong><span>YOUR WAY</span></div>
     </div>
   </div>
-  <div class="mf-home-hero-bottom"><span>CURATED FOR EVERYDAY COOKING</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+  <div class="mf-stage-bottomline"><span>THE MOHANAFRESH PANTRY EDIT</span><span>GOOD FOOD STARTS WITH GOOD INGREDIENTS <b>✳</b></span></div>
 </section>
 
 <div class="mf-home-ribbon" aria-label="MohanaFresh product collections">
