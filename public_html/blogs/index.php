@@ -57,5 +57,4 @@ public_header('MohanaFresh Journal | Food, Pantry Guides and Recipes', 'Explore 
     <div class="mf-blog-bottom-cta"><div><span class="mf-blog-kicker">READY TO FILL YOUR PANTRY?</span><h2>Explore the MohanaFresh range.</h2><p>Browse oils, spices, pantry essentials and combo packs.</p></div><a href="<?= e(site_url('products/')) ?>">Shop products <span>↗</span></a></div>
   </section>
 </div>
-<link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
 <?php public_footer(); ?>
