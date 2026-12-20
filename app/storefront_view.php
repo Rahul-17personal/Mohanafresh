@@ -43,6 +43,7 @@ function public_header(string $title, string $description = '', string $canonica
   <link rel="stylesheet" href="<?= e(site_asset('css/storefront-showcase.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/legal-content.css?v=1')) ?>">
   <link rel="stylesheet" href="<?= e(site_asset('css/blogs.css?v=1')) ?>">
+  <link rel="stylesheet" href="<?= e(site_asset('css/brand-logo.css?v=1')) ?>">
   <script src="<?= e(site_asset('js/site.js?v=1')) ?>" defer></script>
   <script src="<?= e(site_asset('js/home-interactions.js?v=6')) ?>" defer></script>
 </head>
@@ -53,9 +54,8 @@ function public_header(string $title, string $description = '', string $canonica
 <div class="mf-topline"><div class="container"><span>MOHANAFRESH · EVERYDAY PANTRY FAVOURITES</span><span>DISCOVER THE RANGE <b>↗</b></span></div></div>
 <header class="site-header mf-site-header qc-site-header" data-mf-header>
   <div class="container qc-header-main">
-    <a class="brand qc-brand" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home">
-      <span class="brand-symbol">M</span>
-      <span class="brand-name"><strong><?= e($brand) ?></strong><small><?= e($tagline) ?></small></span>
+    <a class="brand qc-brand mf-brand-lockup" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home">
+      <img class="mf-brand-logo-image" src="<?= e(site_asset('images/brand/mohanafresh-logo.webp')) ?>" alt="MohanaFresh" width="104" height="76">
     </a>
     <div class="qc-delivery-prompt">
       <span class="qc-delivery-icon" aria-hidden="true">⌖</span>
@@ -123,7 +123,7 @@ function public_footer(): void
 </main>
 <footer class="site-footer mf-footer">
   <div class="container footer-grid">
-    <div class="footer-brand-col"><a class="footer-brand" href="<?= e(site_url('/')) ?>"><span class="brand-symbol">M</span><strong><?= e($brand) ?></strong></a><p><?= e($tagline) ?></p><div class="social-links"><?php if ($instagram !== ''): ?><a href="<?= e($instagram) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><?php endif; ?><?php if ($facebook !== ''): ?><a href="<?= e($facebook) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><?php endif; ?><?php if ($youtube !== ''): ?><a href="<?= e($youtube) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><?php endif; ?></div></div>
+    <div class="footer-brand-col"><a class="footer-brand mf-footer-brand" href="<?= e(site_url('/')) ?>" aria-label="MohanaFresh home"><img class="mf-brand-logo-image" src="<?= e(site_asset('images/brand/mohanafresh-logo.webp')) ?>" alt="MohanaFresh" width="104" height="76"></a><p><?= e($tagline) ?></p><div class="social-links"><?php if ($instagram !== ''): ?><a href="<?= e($instagram) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><?php endif; ?><?php if ($facebook !== ''): ?><a href="<?= e($facebook) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><?php endif; ?><?php if ($youtube !== ''): ?><a href="<?= e($youtube) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a><?php endif; ?></div></div>
     <div><h4>Explore</h4><a href="<?= e(site_url('products/')) ?>">All products</a><a href="<?= e(site_url('blogs/')) ?>">Journal & recipes</a><a href="<?= e(site_url('about-us')) ?>">Our story</a><a href="<?= e(site_url('contact-us')) ?>">Contact us</a><a href="<?= e(site_url('faq')) ?>">FAQs</a><a href="<?= e(site_url('sitemap.php')) ?>">Sitemap</a></div>
     <div><h4>Information</h4><a href="<?= e(site_url('privacy-policy.php')) ?>">Privacy policy</a><a href="<?= e(site_url('cancellation-policy.php')) ?>">Cancellation policy</a><a href="<?= e(site_url('shipping-policy.php')) ?>">Shipping policy</a><a href="<?= e(site_url('refund-policy.php')) ?>">Refunds & returns</a><a href="<?= e(site_url('terms-of-service.php')) ?>">Terms of service</a></div>
     <div><h4>Get in touch</h4>
