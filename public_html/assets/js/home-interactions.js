@@ -104,6 +104,56 @@
       });
     });
 
+    // Live product search: filter the server-rendered product shortlist without another request.
+    const liveSearchForm = document.querySelector('[data-mf-live-search]');
+    const liveSearchInput = document.querySelector('[data-mf-live-search-input]');
+    const liveSearchPanel = document.querySelector('[data-mf-live-search-panel]');
+    if (liveSearchForm && liveSearchInput && liveSearchPanel) {
+      const searchItems = Array.from(liveSearchPanel.querySelectorAll('[data-mf-search-item]'));
+      const searchEmpty = liveSearchPanel.querySelector('[data-mf-search-empty]');
+      const searchAll = liveSearchPanel.querySelector('[data-mf-search-all]');
+      const hideSearchPanel = () => {
+        liveSearchPanel.hidden = true;
+        liveSearchInput.setAttribute('aria-expanded', 'false');
+      };
+      const filterSearchItems = () => {
+        const query = liveSearchInput.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        searchItems.forEach(item => {
+          const matches = query === '' || (item.dataset.searchText || '').includes(query);
+          item.hidden = !matches || visible >= 6;
+          if (matches && visible < 6) visible += 1;
+        });
+        if (searchEmpty) searchEmpty.hidden = visible > 0;
+        if (searchAll) {
+          const target = new URL(liveSearchForm.action, window.location.href);
+          if (query) target.searchParams.set('q', liveSearchInput.value.trim());
+          searchAll.href = target.toString();
+          searchAll.textContent = query ? 'Search the full catalogue for “' + liveSearchInput.value.trim() + '” ↗' : 'View all products ↗';
+        }
+        liveSearchPanel.hidden = false;
+        liveSearchInput.setAttribute('aria-expanded', 'true');
+      };
+      liveSearchInput.addEventListener('focus', filterSearchItems);
+      liveSearchInput.addEventListener('input', filterSearchItems);
+      liveSearchInput.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          hideSearchPanel();
+          liveSearchInput.blur();
+        } else if (event.key === 'ArrowDown') {
+          const firstVisible = searchItems.find(item => !item.hidden);
+          if (firstVisible) {
+            event.preventDefault();
+            firstVisible.focus();
+          }
+        }
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!liveSearchForm.contains(event.target)) hideSearchPanel();
+      });
+      liveSearchForm.addEventListener('submit', () => hideSearchPanel());
+    }
+
     const quickDialog = document.querySelector('[data-quickview-dialog]');
     const qvImage = document.querySelector('[data-quickview-image]');
     const qvCategory = document.querySelector('[data-quickview-category]');
