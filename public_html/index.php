@@ -19,8 +19,8 @@ $comboProducts = $comboCategory
     ? public_products(['category' => (string) $comboCategory['slug']])['items']
     : [];
 
-$heroTitle = site_setting('hero_heading', 'Make room for good food.');
-$heroCopy = site_setting('hero_subheading', 'Explore everyday pantry essentials, cooking favourites and convenient combo packs from MohanaFresh.');
+$heroTitle = site_setting('hero_heading', 'The good stuff your kitchen runs on.');
+$heroCopy = site_setting('hero_subheading', 'Oils, spices, staples and kitchen favourites — picked for the everyday magic that happens at home.');
 $newsletterFlash = $_SESSION['public_flash'] ?? null;
 unset($_SESSION['public_flash']);
 
@@ -71,6 +71,13 @@ public_header('MohanaFresh | Everyday pantry essentials', $heroCopy, site_url('/
   </div>
   <div class="mf-home-hero-bottom"><span>CURATED FOR EVERYDAY COOKING</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
 </section>
+
+<div class="mf-home-ribbon" aria-label="MohanaFresh product collections">
+  <div class="mf-home-ribbon-track">
+    <span>OILS & EVERYDAY ESSENTIALS</span><i>✳</i><span>SPICES WITH CHARACTER</span><i>✳</i><span>PANTRY FAVOURITES</span><i>✳</i><span>CURATED COMBO PACKS</span><i>✳</i>
+    <span>OILS & EVERYDAY ESSENTIALS</span><i>✳</i><span>SPICES WITH CHARACTER</span><i>✳</i><span>PANTRY FAVOURITES</span><i>✳</i><span>CURATED COMBO PACKS</span><i>✳</i>
+  </div>
+</div>
 
 <section class="mf-home-category-section mf-home-container" aria-labelledby="mf-home-category-title">
   <div class="mf-home-section-head">
